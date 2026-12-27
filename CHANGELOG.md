@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.1.1](https://github.com/tiavina-mika/mui-tiptap-editor/compare/v5.1.0...v5.1.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **deps:** upgrade dependencies and declare @tiptap/core ([#123](https://github.com/tiavina-mika/mui-tiptap-editor/issues/123)) ([5d76296](https://github.com/tiavina-mika/mui-tiptap-editor/commit/5d76296a9d48ea8c42487e724be449b24d6d9336))
+
 # [5.1.0](https://github.com/tiavina-mika/mui-tiptap-editor/compare/v5.0.0...v5.1.0) (2026-08-09)
 
 
