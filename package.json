@@ -71,6 +71,7 @@
   },
   "dependencies": {
     "@emotion/css": "^11.13.5",
+    "@tiptap/core": "^3.35.3",
     "@tiptap/extension-bubble-menu": "^3.35.3",
     "@tiptap/extension-code": "^3.35.3",
     "@tiptap/extension-code-block-lowlight": "^3.35.3",
