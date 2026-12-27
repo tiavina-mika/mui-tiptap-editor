@@ -26,14 +26,16 @@ CLAUDE.local.md
 *.sln
 *.sw?
 .yarn/cache
+.yarn/install-state.gz
 coverage
+.vitest
 
 
 # playwright
 /test-results
 /playwright-report
 
-# for rollup vizualizer
+# for rollup visualizer
 temp
 
 *storybook.log

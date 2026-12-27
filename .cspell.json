@@ -46,7 +46,11 @@
     "unindexed",
     "unmemoized",
     "unioned",
-    "releaserc"
+    "releaserc",
+    "ntvs",
+    "njsproj",
+    "rollup",
+    "vitest"
   ],
   "flagWords": [],
   "ignorePaths": [
