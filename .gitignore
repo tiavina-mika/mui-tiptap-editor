@@ -28,6 +28,7 @@ CLAUDE.local.md
 .yarn/cache
 .yarn/install-state.gz
 coverage
+.vitest
 
 
 # playwright
