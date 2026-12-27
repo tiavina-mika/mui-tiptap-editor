@@ -8,7 +8,7 @@ import { dts } from 'rollup-plugin-dts';
 import peerDepsExternal from 'rollup-plugin-peer-deps-external';
 import clear from 'rollup-plugin-clear';
 import url from '@rollup/plugin-url';
-import { terser } from 'rollup-plugin-terser';
+import terser from '@rollup/plugin-terser';
 import { visualizer } from 'rollup-plugin-visualizer';
 import filesize from 'rollup-plugin-filesize'; // Ajout du plugin filesize
 import babel from '@rollup/plugin-babel';
