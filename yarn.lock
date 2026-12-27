@@ -862,6 +862,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@commitlint/config-conventional@npm:~21.2.0":
+  version: 21.2.4
+  resolution: "@commitlint/config-conventional@npm:21.2.4"
+  dependencies:
+    "@commitlint/types": "npm:^21.2.3"
+    conventional-changelog-conventionalcommits: "npm:^10.0.0"
+  checksum: 10c0/cac1b92fc3f2d6bb7b600434c1597ff5607347157ac4bd8b3a9e4d7aa91db153af7e8d6a884d7f736b1b077cf934b957407204483b92146f16b23bead5261837
+  languageName: node
+  linkType: hard
+
 "@commitlint/config-validator@npm:^21.3.0":
   version: 21.3.0
   resolution: "@commitlint/config-validator@npm:21.3.0"
@@ -1009,7 +1019,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@commitlint/types@npm:^21.3.0":
+"@commitlint/types@npm:^21.2.3, @commitlint/types@npm:^21.3.0":
   version: 21.3.0
   resolution: "@commitlint/types@npm:21.3.0"
   dependencies:
@@ -12776,7 +12786,7 @@ __metadata:
     "@babel/runtime": "npm:^8.1.8"
     "@chromatic-com/storybook": "npm:5.6.2"
     "@commitlint/cli": "npm:^21.3.0"
-    "@commitlint/config-conventional": "npm:^21.3.0"
+    "@commitlint/config-conventional": "npm:~21.2.0"
     "@cspell/eslint-plugin": "npm:^10.7.0"
     "@emotion/babel-plugin": "npm:^11.13.5"
     "@emotion/css": "npm:^11.13.5"
