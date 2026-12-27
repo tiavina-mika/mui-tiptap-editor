@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.1.2](https://github.com/tiavina-mika/mui-tiptap-editor/compare/v5.1.1...v5.1.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* republish package to restore README on npm ([9aa2599](https://github.com/tiavina-mika/mui-tiptap-editor/commit/9aa259925a712fab74637422121b978b204b7b3d))
+
 ## [5.1.1](https://github.com/tiavina-mika/mui-tiptap-editor/compare/v5.1.0...v5.1.1) (2026-12-27)
 
 
