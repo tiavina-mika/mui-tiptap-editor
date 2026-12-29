@@ -1,5 +1,12 @@
 # Changelog
 
+# [5.4.0](https://github.com/tiavina-mika/mui-tiptap-editor/compare/v5.3.0...v5.4.0) (2026-12-29)
+
+
+### Features
+
+* harmonize toolbar icons and fix editor theming ([#126](https://github.com/tiavina-mika/mui-tiptap-editor/issues/126)) ([cf65942](https://github.com/tiavina-mika/mui-tiptap-editor/commit/cf659428abe3b1d465cb09cf2b24b05b36dcb25e))
+
 # [5.3.0](https://github.com/tiavina-mika/mui-tiptap-editor/compare/v5.2.0...v5.3.0) (2026-12-29)
 
 
