@@ -16,7 +16,7 @@
     "@emotion/styled": "^11.14.1",
     "@hookform/resolvers": "^5.7.1",
     "@mui/material": "^9.3.1",
-    "mui-tiptap-editor": "^5.0.0",
+    "mui-tiptap-editor": "^5.4.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-hook-form": "^7.84.0",
@@ -25,6 +25,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@tiptap/core": "^3.35.3",
     "@types/node": "^26.1.2",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",

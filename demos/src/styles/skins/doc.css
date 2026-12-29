@@ -1,0 +1,88 @@
+/* doc.css · needs createTheme({ cssVariables: true }) */
+.doc .doc-label {
+  color: var(--mui-palette-text-primary);
+  font-weight: 600;
+}
+.doc .doc-input.tiptap {
+  padding: 0;
+  border-color: var(--mui-palette-divider) !important;
+  border-radius: var(--mui-shape-borderRadius);
+  transition: border-color .15s;
+}
+.doc .doc-input.tiptap:focus-within {
+  border-color: var(--mui-palette-primary-main) !important;
+}
+.doc:has(.doc-error) .doc-input.tiptap {
+  border-color: var(--mui-palette-error-main) !important;
+}
+/* the corners of the toolbar follow the theme */
+.doc .doc-toolbar {
+  border-radius: min(calc(var(--mui-shape-borderRadius) * 2), 22px);
+}
+.doc .doc-toolbar :is(.MuiIconButton-root, .MuiButton-root) {
+  border-radius: min(var(--mui-shape-borderRadius), 6px);
+}
+.doc .bubble-menu,
+.doc .floating-menu {
+  gap: 2px;
+  padding: 4px;
+  border-radius: min(var(--mui-shape-borderRadius), 10px);
+  box-shadow: 0 8px 24px -6px rgb(0 0 0 / .3);
+}
+.doc-tabs {
+  min-height: 0;
+  margin-bottom: 8px;
+}
+.doc-tabs .doc-tab {
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: min(var(--mui-shape-borderRadius), 6px);
+}
+.doc-tabs .doc-tab.Mui-selected {
+  border-radius: min(var(--mui-shape-borderRadius), 6px);
+  color: var(--mui-palette-primary-main);
+  background: color-mix(in srgb,
+    var(--mui-palette-primary-main) 10%, transparent);
+}
+/* a page to read: larger text, calm headings */
+.doc .ProseMirror {
+  min-height: 160px;
+  padding: 8px 24px 16px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.doc .tiptap :is(h1, h2, h3) {
+  margin: 1.4em 0 .35em;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+.doc .tiptap h1 { font-size: 1.875em; }
+.doc .tiptap h2 { font-size: 1.5em; }
+.doc .tiptap h3 { font-size: 1.25em; }
+.doc .tiptap > :first-child { margin-top: .4em; }
+.doc .tiptap p { margin-block: .5em; }
+.doc .tiptap li > p { margin-block: .15em; }
+.doc .tiptap ul:not([data-type]),
+.doc .tiptap ol { padding-left: 1.5em; }
+.doc .tiptap blockquote {
+  margin-inline: 0;
+  border-left: 3px solid var(--mui-palette-text-primary);
+}
+.doc .tiptap :not(pre) > code {
+  padding: .15em .4em;
+  border-radius: 4px;
+  background: var(--mui-palette-action-hover);
+  font-size: .875em;
+}
+.doc .tiptap ul[data-type=taskList] input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--mui-palette-primary-main);
+}
+.doc .tiptap ul[data-type=taskList] li[data-checked=true] > div {
+  color: var(--mui-palette-text-secondary);
+  text-decoration: line-through;
+}
+.doc .tiptap-image figure img {
+  border-radius: min(var(--mui-shape-borderRadius), 8px);
+}
