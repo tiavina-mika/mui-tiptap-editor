@@ -1,5 +1,12 @@
 # Changelog
 
+# [5.2.0](https://github.com/tiavina-mika/mui-tiptap-editor/compare/v5.1.2...v5.2.0) (2026-12-29)
+
+
+### Features
+
+* add text style menus, horizontal rule and character count ([#124](https://github.com/tiavina-mika/mui-tiptap-editor/issues/124)) ([8b0785f](https://github.com/tiavina-mika/mui-tiptap-editor/commit/8b0785fbd912abd80083c314566ddd87aab140fc))
+
 ## [5.1.2](https://github.com/tiavina-mika/mui-tiptap-editor/compare/v5.1.1...v5.1.2) (2026-12-27)
 
 
