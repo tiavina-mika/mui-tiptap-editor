@@ -211,6 +211,13 @@ const classes = {
       outline: '2px solid blue',
     },
   },
+  // below the image: over it, they would hide its caption
+  imageTexts: {
+    display: 'flex',
+    flexWrap: 'wrap' as const,
+    justifyContent: 'center',
+    gap: 8,
+  },
 };
 
 const getClassName = (selected: boolean): string => {
@@ -284,7 +291,7 @@ const ImageNode = ({
         </figure>
         {/* --------- alt editor ---------- */}
         {editor.options.editable && (
-          <>
+          <div css={classes.imageTexts}>
             <ImageText
               attrName="alt"
               defaultValue={node.attrs.alt}
@@ -304,7 +311,7 @@ const ImageNode = ({
               }
               onConfirm={handleConfirm}
             />
-          </>
+          </div>
         )}
       </div>
     </NodeViewWrapper>

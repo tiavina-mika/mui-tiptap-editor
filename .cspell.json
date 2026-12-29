@@ -4,6 +4,7 @@
   "useGitignore": false,  // Disable .gitignore usage to allow custom ignorePaths
   "globRoot": "./",
   "words": [
+    "Texte",
     "Ajouter",
     "codemod",
     "codemods",

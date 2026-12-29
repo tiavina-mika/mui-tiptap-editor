@@ -342,7 +342,7 @@ import './index.css';
 |toolbarPosition|`top or bottom`|bottom| Position of the toolbar
 |id|`string`|empty| Used if using multiple editors on the same page, to identify uniquely each editor
 |uploadFileOptions|`ImageUploadOptions`|null| Override image upload default options like max size, max file number, ...
-|disableTableOfContents|`boolean`|false| If true, the table of contents is hidden.
+|disableTableOfContents|`boolean`|true| If true, the table of contents is hidden. Set it to `false` to display it.
 |tableOfContentPosition|`top, left or right`|right| Position of the table of contents (Only if `disableTableOfContents` is false).
 |icons|`ToolbarIcons`|empty| Override default toolbar icons.
 |withCharacterCount|`boolean`|false| Show the number of characters and words below the editor.
@@ -369,7 +369,7 @@ See [`here`](https://github.com/tiavina-mika/mui-tiptap-editor/blob/main/src/typ
 ### `ToolbarIcons`
 |props |type                          | Description |
 |----------------|-------------------------------|-----------------------------|
-|[key: string]|`{ src: string; size: number; }`| Object defining custom icons for toolbar buttons. The `key` should match the toolbar button name (e.g., 'bold', 'italic', 'link', etc.). The `src` is the URL of the icon image, and `size` is the desired size of the icon in pixels.|
+|[key: string]|`{ src: string; size?: number; }`| Object defining custom icons for toolbar buttons. The `key` should match the toolbar button name (e.g., 'bold', 'italic', 'link', etc.). The `src` is the URL of the icon image, and `size` is the desired size of the icon in pixels (18 by default).|
 <br />
 
 ## New features

@@ -3,12 +3,13 @@
 import '../styles/index.css';
 
 import { cx } from '@emotion/css';
+import { ThemeProvider } from '@emotion/react';
 import {
-  FormHelperText, Stack, Tab, Tabs, Typography,
+  FormHelperText, Stack, Tab, Tabs, Typography, useTheme,
 } from '@mui/material';
 import { EditorContent, EditorContext } from '@tiptap/react';
 import { BubbleMenu, FloatingMenu } from '@tiptap/react/menus';
-import { useState, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 import type { TextEditorProps } from '@/types/text-editor';
 import type { IEditorToolbar } from '@/types/toolbar';
@@ -20,7 +21,7 @@ import { type ToCItemType } from '@/components/tableOfContent/ToC';
 import TocBlock from '@/components/tableOfContent/TocBlock';
 import Toolbar from '@/components/Toolbar';
 import { useTextEditor } from '@/hooks/useTextEditor';
-import { getBorderColor } from '@/utils/app.utils';
+import { getBorderColor, getBorderRadius, getPalette } from '@/utils/app.utils';
 
 const defaultMenuToolbar: IEditorToolbar[] = [
   'heading',
@@ -85,16 +86,19 @@ const classes = {
     },
   }),
   menu: (theme: Theme) => ({
-    border: `1px solid ${theme.palette.grey[300]}`,
+    border: `1px solid ${getPalette(theme).divider}`,
     paddingLeft: 4,
     paddingRight: 4,
-    borderRadius: 3,
-    minWidth: 400,
+    borderRadius: getBorderRadius(theme),
+    width: 'max-content',
+    maxWidth: 'calc(100vw - 32px)',
+    boxSizing: 'border-box' as const,
     zIndex: 10,
     position: 'absolute' as const,
   }),
   bubbleMenu: (theme: Theme) => ({
-    backgroundColor: theme.palette.background.paper,
+    color: getPalette(theme).text.primary,
+    backgroundColor: getPalette(theme).background.paper,
   }),
 };
 
@@ -136,13 +140,19 @@ const TextEditor = ({
 }: TextEditorProps) => {
   const [tab, setTab] = useState<'editor' | 'preview'>('editor');
   const [tableOfContents, setTableOfContents] = useState<ToCItemType[]>([]);
+  // the default MUI theme when the application has no `ThemeProvider`
+  const theme = useTheme();
 
   const handleTabChange = (_: SyntheticEvent, value: 'editor' | 'preview') =>
     setTab(value);
 
-  const handleToCItemClick = (contents: ToCItemType[] = []) => {
+  // stable, otherwise the table of contents extension would be created again on every render
+  const handleTableOfContentsChange = useCallback((contents: ToCItemType[] = []) => {
     setTableOfContents(contents);
-  };
+  }, []);
+
+  // a function replaces the theme of the parent, where an object would be merged into it
+  const getTheme = useCallback(() => theme, [theme]);
 
   const editor = useTextEditor({
     placeholder,
@@ -157,7 +167,8 @@ const TextEditor = ({
     id,
     uploadFileLabels: labels?.upload,
     characterLimit,
-    onChangeTableOfContents: disableTableOfContents ? undefined : handleToCItemClick,
+    toolbarPosition,
+    onChangeTableOfContents: disableTableOfContents ? undefined : handleTableOfContentsChange,
     ...editorOptions,
   });
 
@@ -170,153 +181,156 @@ const TextEditor = ({
 
   // Memoize the provider value to avoid unnecessary re-renders
   return (
-    <EditorContext.Provider value={providerValue}>
-      <Stack
-        spacing={2}
-        direction={{
-          sm: 'column',
-          md: tableOfContentPosition === 'top' ? 'column' : 'row',
-        }}
-      >
-        <div className={rootClassName} css={{ position: 'relative' }}>
-          {/* ---------------------------- */}
-          {/* ----------- label ---------- */}
-          {/* ---------------------------- */}
-          {label && (
-            <Typography className={labelClassName} css={classes.label}>
-              {label}
-            </Typography>
-          )}
-          {/* ---------------------------- */}
-          {/* ------------ tabs ---------- */}
-          {/* ---------------------------- */}
-          {!disableTabs && (
-            <Tabs
-              aria-label="basic tabs example"
-              className={tabsClassName}
-              css={classes.tabs}
-              value={tab}
-              slotProps={{
-                indicator: {
-                  children: <span className="MuiTabs-indicatorSpan" />,
-                },
-              }}
-              onChange={handleTabChange}
-            >
-              <Tab
-                className={tabClassName}
-                css={classes.tab}
-                data-testid="editor-tab"
-                label={labels?.editor?.editor || 'Editor'}
-                value="editor"
-              />
-              <Tab
-                className={tabClassName}
-                css={classes.tab}
-                data-testid="preview-tab"
-                label={labels?.editor?.preview || 'Preview'}
-              />
-            </Tabs>
-          )}
-
-          {/* ---------------------------- */}
-          {/* ----------- Editor --------- */}
-          {/* ---------------------------- */}
-          {tab === 'editor' ? (
-            <>
-              <div
-                css={[classes.input, error ? classes.inputWithError : classes.inputWithNoError]}
-                data-testid="text-editor-input"
-                className={cx(
-                  'positionRelative flexColumn tiptap',
-                  inputClassName
-                )}
+    <ThemeProvider theme={getTheme}>
+      <EditorContext.Provider value={providerValue}>
+        <Stack
+          spacing={2}
+          direction={{
+            sm: 'column',
+            md: tableOfContentPosition === 'top' ? 'column' : 'row',
+          }}
+        >
+          <div className={rootClassName} css={{ position: 'relative' }}>
+            {/* ---------------------------- */}
+            {/* ----------- label ---------- */}
+            {/* ---------------------------- */}
+            {label && (
+              <Typography className={labelClassName} css={classes.label}>
+                {label}
+              </Typography>
+            )}
+            {/* ---------------------------- */}
+            {/* ------------ tabs ---------- */}
+            {/* ---------------------------- */}
+            {!disableTabs && (
+              <Tabs
+                aria-label="basic tabs example"
+                className={tabsClassName}
+                css={classes.tabs}
+                value={tab}
+                slotProps={{
+                  indicator: {
+                    children: <span className="MuiTabs-indicatorSpan" />,
+                  },
+                }}
+                onChange={handleTabChange}
               >
-                <div className="positionRelative stretchSelf flexColumn">
-                  {editor && withFloatingMenu && (
-                    <FloatingMenu editor={editor}>
+                <Tab
+                  className={tabClassName}
+                  css={classes.tab}
+                  data-testid="editor-tab"
+                  label={labels?.editor?.editor || 'Editor'}
+                  value="editor"
+                />
+                <Tab
+                  className={tabClassName}
+                  css={classes.tab}
+                  data-testid="preview-tab"
+                  label={labels?.editor?.preview || 'Preview'}
+                />
+              </Tabs>
+            )}
+
+            {/* ---------------------------- */}
+            {/* ----------- Editor --------- */}
+            {/* ---------------------------- */}
+            {tab === 'editor' ? (
+              <>
+                <div
+                  css={[classes.input, error ? classes.inputWithError : classes.inputWithNoError]}
+                  data-testid="text-editor-input"
+                  className={cx(
+                    'positionRelative flexColumn tiptap',
+                    inputClassName
+                  )}
+                >
+                  <div className="positionRelative stretchSelf flexColumn">
+                    {editor && withFloatingMenu && (
+                      <FloatingMenu editor={editor}>
+                        <Toolbar
+                          css={[classes.menu, classes.bubbleMenu]}
+                          icons={icons}
+                          labels={labels}
+                          toolbar={floatingMenuToolbar || defaultMenuToolbar}
+                          type="floating"
+                          uploadFileOptions={uploadFileOptions}
+                        />
+                      </FloatingMenu>
+                    )}
+                    {editor && withBubbleMenu && (
+                      <BubbleMenu editor={editor}>
+                        <Toolbar
+                          css={[classes.menu, classes.bubbleMenu]}
+                          icons={icons}
+                          labels={labels}
+                          toolbar={bubbleMenuToolbar || defaultMenuToolbar}
+                          type="bubble"
+                          uploadFileOptions={uploadFileOptions}
+                        />
+                      </BubbleMenu>
+                    )}
+                    {/* editor field */}
+                    <EditorContent className="stretchSelf" editor={editor} />
+                    {/* top or bottom toolbar */}
+                    {editor && (
                       <Toolbar
-                        css={[classes.menu, classes.bubbleMenu]}
+                        className={cx('stretchSelf', toolbarClassName)}
+                        colorId={id}
                         icons={icons}
                         labels={labels}
-                        toolbar={floatingMenuToolbar || defaultMenuToolbar}
-                        type="floating"
+                        position={toolbarPosition}
+                        toolbar={toolbar}
+                        type="toolbar"
                         uploadFileOptions={uploadFileOptions}
                       />
-                    </FloatingMenu>
-                  )}
-                  {editor && withBubbleMenu && (
-                    <BubbleMenu editor={editor}>
-                      <Toolbar
-                        css={[classes.menu, classes.bubbleMenu]}
-                        icons={icons}
-                        toolbar={bubbleMenuToolbar || defaultMenuToolbar}
-                        type="bubble"
-                        uploadFileOptions={uploadFileOptions}
-                      />
-                    </BubbleMenu>
-                  )}
-                  {/* editor field */}
-                  <EditorContent className="stretchSelf" editor={editor} />
-                  {/* top or bottom toolbar */}
-                  {editor && (
-                    <Toolbar
-                      className={cx('stretchSelf', toolbarClassName)}
-                      colorId={id}
-                      icons={icons}
-                      labels={labels}
-                      position={toolbarPosition}
-                      toolbar={toolbar}
-                      type="toolbar"
-                      uploadFileOptions={uploadFileOptions}
-                    />
-                  )}
+                    )}
+                  </div>
                 </div>
-              </div>
-              {editor && withCharacterCount && (
-                <CharacterCounter editor={editor} labels={labels?.characterCount} limit={characterLimit} />
-              )}
-              {helperText && !error && (
-                <FormHelperText css={{ marginTop: 5 }}>
-                  {helperText}
-                </FormHelperText>
-              )}
-              {/* error message */}
-              {error && (
-                <FormHelperText
-                  error
-                  className={errorClassName}
-                  css={{ paddingTop: 4, paddingBottom: 4 }}
-                >
-                  {error}
-                </FormHelperText>
-              )}
-            </>
-          ) : (
-            /*
-             * ---------------------------- //
-             * ----------- Preview -------- //
-             * ---------------------------- //
-             */
-            (<EditorContent className={inputClassName} editor={editor} />)
+                {editor && withCharacterCount && (
+                  <CharacterCounter editor={editor} labels={labels?.characterCount} limit={characterLimit} />
+                )}
+                {helperText && !error && (
+                  <FormHelperText css={{ marginTop: 5 }}>
+                    {helperText}
+                  </FormHelperText>
+                )}
+                {/* error message */}
+                {error && (
+                  <FormHelperText
+                    error
+                    className={errorClassName}
+                    css={{ paddingTop: 4, paddingBottom: 4 }}
+                  >
+                    {error}
+                  </FormHelperText>
+                )}
+              </>
+            ) : (
+              /*
+               * ---------------------------- //
+               * ----------- Preview -------- //
+               * ---------------------------- //
+               */
+              (<EditorContent className={inputClassName} editor={editor} />)
+            )}
+          </div>
+          {/*
+           * ---------------------------- //
+           * ---- Table of Contents ---- //
+           * ---------------------------- //
+           */}
+          {!disableTableOfContents && (
+            <TocBlock
+              label={labels?.tableOfContent?.label}
+              noContentLabel={labels?.tableOfContent?.noContentLabel}
+              position={tableOfContentPosition}
+              tableOfContents={tableOfContents}
+              tableOfContentsClassName={tableOfContentsClassName}
+            />
           )}
-        </div>
-        {/*
-         * ---------------------------- //
-         * ---- Table of Contents ---- //
-         * ---------------------------- //
-         */}
-        {!disableTableOfContents && (
-          <TocBlock
-            label={labels?.tableOfContent?.label}
-            noContentLabel={labels?.tableOfContent?.noContentLabel}
-            position={tableOfContentPosition}
-            tableOfContents={tableOfContents}
-            tableOfContentsClassName={tableOfContentsClassName}
-          />
-        )}
-      </Stack>
-    </EditorContext.Provider>
+        </Stack>
+      </EditorContext.Provider>
+    </ThemeProvider>
   );
 };
 
