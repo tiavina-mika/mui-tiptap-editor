@@ -1,0 +1,54 @@
+/* press.css · needs createTheme({ cssVariables: true }) */
+.press .press-label {
+  color: var(--mui-palette-text-primary);
+  font-weight: 700;
+}
+.press .press-input.tiptap {
+  border: 0 !important;
+  border-top: 2px solid var(--mui-palette-text-primary) !important;
+  border-radius: 0;
+}
+.press:has(.press-error) .press-input.tiptap {
+  border-color: var(--mui-palette-error-main) !important;
+}
+.press .press-toolbar {
+  position: sticky;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 4px 0;
+  border-color: var(--mui-palette-divider);
+  border-radius: 0;
+  background: var(--mui-palette-background-paper);
+}
+.press .press-toolbar .MuiIconButton-root {
+  border-right: 0;
+}
+.press .press-toolbar > span {
+  border-right: 0;
+}
+.press .ProseMirror {
+  min-height: 160px;
+  max-width: 66ch;
+  margin-inline: auto;
+  padding: 12px 0 24px;
+  font: 400 19px/1.65 Literata, Georgia, serif;
+}
+.press .tiptap :is(h1, h2, h3) {
+  margin: 1.4em 0 .4em;
+  letter-spacing: -.01em;
+}
+.press .tiptap blockquote {
+  margin: 1.2em 0;
+  padding: 0;
+  border: 0;
+  font-size: 1.3em;
+  line-height: 1.35;
+  color: var(--mui-palette-primary-main);
+}
+.press .bubble-menu,
+.press .floating-menu {
+  min-width: 0;
+  width: max-content;
+}

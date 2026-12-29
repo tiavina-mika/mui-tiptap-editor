@@ -1,0 +1,75 @@
+/* soft.css · needs createTheme({ cssVariables: true }) */
+.soft .soft-label {
+  color: var(--mui-palette-text-primary);
+  font-weight: 600;
+}
+.soft-tabs {
+  min-height: 0;
+  margin-bottom: 10px;
+}
+.soft-tabs .soft-tab {
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: min(var(--mui-shape-borderRadius), 17px);
+}
+.soft-tabs .soft-tab.Mui-selected {
+  border-radius: min(var(--mui-shape-borderRadius), 17px);
+  color: var(--mui-palette-primary-main);
+  background: color-mix(in srgb,
+    var(--mui-palette-primary-main) 12%, transparent);
+}
+.soft .soft-input.tiptap {
+  border-color: var(--mui-palette-divider) !important;
+  border-radius: var(--mui-shape-borderRadius);
+  transition: box-shadow .15s, border-color .15s;
+}
+.soft .soft-input.tiptap:focus-within {
+  border-color: var(--mui-palette-primary-main) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb,
+    var(--mui-palette-primary-main) 20%, transparent);
+}
+.soft:has(.soft-error) .soft-input.tiptap {
+  border-color: var(--mui-palette-error-main) !important;
+}
+.soft .soft-toolbar {
+  gap: 2px;
+  margin: 0;
+  padding: 6px 8px;
+  border-color: var(--mui-palette-divider);
+  border-radius: var(--mui-shape-borderRadius);
+}
+.soft .soft-toolbar .MuiIconButton-root {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-right: 0;
+  border-radius: min(var(--mui-shape-borderRadius), 10px);
+}
+.soft .soft-toolbar .MuiIconButton-root:hover {
+  background: color-mix(in srgb,
+    var(--mui-palette-primary-main) 10%, transparent);
+}
+.soft .soft-toolbar > span {
+  border-right: 0;
+}
+.soft .bubble-menu,
+.soft .floating-menu {
+  min-width: 0;
+  width: max-content;
+  padding: 4px;
+  border-color: var(--mui-palette-divider);
+  border-radius: min(var(--mui-shape-borderRadius), 14px);
+  box-shadow: 0 10px 28px -8px rgb(0 0 0 / .35);
+}
+.soft .ProseMirror {
+  min-height: 160px;
+  padding: 6px 20px 12px;
+  line-height: 1.65;
+}
+.soft .tiptap blockquote {
+  margin-inline: 0;
+  border-left: 3px solid var(--mui-palette-primary-main);
+}
+.soft .tiptap-image figure img {
+  border-radius: min(var(--mui-shape-borderRadius), 14px);
+}

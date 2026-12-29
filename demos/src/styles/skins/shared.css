@@ -1,0 +1,48 @@
+.NAME .ProseMirror[contenteditable="false"] {
+  min-height: 0;
+  padding-inline: 0;
+}
+.NAME .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: var(--mui-palette-text-secondary);
+  pointer-events: none;
+}
+/* the alt text and the legend sit below the image, not over it */
+.NAME .tiptap-image figure {
+  margin: 1em 0 8px;
+}
+.NAME .tiptap-legend-text {
+  position: static;
+  display: inline-flex;
+  margin: 0 8px 8px 0;
+  border-radius: min(var(--mui-shape-borderRadius), 8px);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.NAME .tiptap-legend-text p {
+  font-size: inherit;
+}
+.NAME .ProseMirror a {
+  color: var(--mui-palette-primary-main);
+}
+.NAME-toc .toc-label {
+  font-weight: 700;
+}
+.NAME-toc .toc-items a {
+  color: var(--mui-palette-text-secondary);
+}
+.NAME-toc .toc-items .is-active a {
+  color: var(--mui-palette-primary-main);
+}
+.NAME-toc .toc-items > div:hover {
+  background: var(--mui-palette-action-hover);
+}
+.NAME .tiptap table :is(td, th) {
+  border: 1px solid var(--mui-palette-divider);
+  padding: 8px 10px;
+}
+.NAME .tiptap table th {
+  background: var(--mui-palette-action-hover);
+}
