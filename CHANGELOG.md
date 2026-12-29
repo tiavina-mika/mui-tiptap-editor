@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.4.1](https://github.com/tiavina-mika/mui-tiptap-editor/compare/v5.4.0...v5.4.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **demos:** turn the demo into an interactive playground ([#127](https://github.com/tiavina-mika/mui-tiptap-editor/issues/127)) ([2a58228](https://github.com/tiavina-mika/mui-tiptap-editor/commit/2a582288f551ccf535571f3eb702989cb534b86f))
+
 # [5.4.0](https://github.com/tiavina-mika/mui-tiptap-editor/compare/v5.3.0...v5.4.0) (2026-12-29)
 
 
