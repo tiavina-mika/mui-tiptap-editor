@@ -22,4 +22,6 @@ export const toolbarOptions = [
   'lineHeight',
   'backgroundColor',
   'horizontalRule',
+  'highlight',
+  'taskList',
 ];

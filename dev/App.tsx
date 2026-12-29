@@ -81,6 +81,8 @@ const App = () => {
               'lineHeight',
               'backgroundColor',
               'horizontalRule',
+              'highlight',
+              'taskList',
             ]}
             withCharacterCount
             user={currentUser}
@@ -116,6 +118,8 @@ const App = () => {
                 lineHeight: 'Interligne',
                 backgroundColor: 'Couleur de fond',
                 horizontalRule: 'Ligne horizontale',
+                highlight: 'Surligner',
+                taskList: 'Liste de tâches',
               },
               textStyle: {
                 default: 'Par défaut',

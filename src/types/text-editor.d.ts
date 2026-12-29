@@ -140,10 +140,11 @@ export type TextEditorProps = {
    * "heading", "bold", "italic", "strike", "link", "underline", "image", "code",
    * "orderedList", "bulletList", "align", "codeBlock", "blockquote", "table",
    * "history", "youtube", "color", "mention",
-   * "fontFamily", "fontSize", "lineHeight", "backgroundColor", "horizontalRule"
+   * "fontFamily", "fontSize", "lineHeight", "backgroundColor", "horizontalRule",
+   * "highlight", "taskList"
    * ]
    *
-   * @default all, except those of the last line
+   * @default all, except those of the last two lines
    */
   toolbar?: IEditorToolbar[];
 

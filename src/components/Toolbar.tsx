@@ -17,6 +17,7 @@ import Bold from '@/assets/icons/bold.svg';
 import BulletList from '@/assets/icons/bullet-list.svg';
 import Code from '@/assets/icons/code.svg';
 import CodeBlock from '@/assets/icons/codeblock.svg';
+import Highlight from '@/assets/icons/highlight.svg';
 import HorizontalRule from '@/assets/icons/horizontal-rule.svg';
 import Italic from '@/assets/icons/italic.svg';
 import Link from '@/assets/icons/link.svg';
@@ -27,6 +28,7 @@ import Quote from '@/assets/icons/quote.svg';
 import Redo from '@/assets/icons/redo.svg';
 import Strike from '@/assets/icons/strike.svg';
 import Table from '@/assets/icons/table.svg';
+import TaskList from '@/assets/icons/task-list.svg';
 import TextColor from '@/assets/icons/text-color.svg';
 import Underline from '@/assets/icons/underline.svg';
 import Undo from '@/assets/icons/undo.svg';
@@ -148,6 +150,8 @@ const Toolbar = ({
       setTextAlignJustify: () => editor.chain().focus().setTextAlign('justify').run(),
       toggleBulletList: () => editor.chain().focus().toggleBulletList().run(),
       toggleOrderedList: () => editor.chain().focus().toggleOrderedList().run(),
+      toggleTaskList: () => editor.chain().focus().toggleTaskList().run(),
+      toggleHighlight: () => editor.chain().focus().toggleHighlight().run(),
       insertMention: () => editor.chain().focus().insertContent('@').run(),
       toggleBlockquote: () => editor.chain().focus().toggleBlockquote().run(),
       setHorizontalRule: () => editor.chain().focus().setHorizontalRule().run(),
@@ -187,6 +191,8 @@ const Toolbar = ({
   const isWithTooltip = useMemo(() => {
     return type === 'toolbar';
   }, [type]);
+
+  const isTaskListDisplayed = showTextEditorToolbarMenu(toolbar, 'taskList');
 
   const defaultStyleLabel = labels?.textStyle?.default || 'Default';
 
@@ -311,6 +317,20 @@ const Toolbar = ({
         />
       )}
 
+      {showTextEditorToolbarMenu(toolbar, 'highlight') && (
+        <ToolBarIconButton
+          display
+          split
+          disabled={!editor.can().toggleHighlight()}
+          icon={icons?.highlight?.src || Highlight}
+          iconSize={icons?.highlight?.size || 16}
+          name="highlight"
+          tooltip={labels?.toolbar?.highlight || 'Highlight'}
+          withTooltip={isWithTooltip}
+          onClick={commands.toggleHighlight}
+        />
+      )}
+
       <ToolBarIconButton
         disabled={false}
         display={showTextEditorToolbarMenu(toolbar, 'align')}
@@ -369,16 +389,30 @@ const Toolbar = ({
       />
 
       <ToolBarIconButton
-        split
         disabled={!editor.can().toggleOrderedList()}
         display={showTextEditorToolbarMenu(toolbar, 'orderedList')}
         icon={icons?.orderedList?.src || OrderedList}
         iconSize={icons?.orderedList?.size || 14}
         name="orderedList"
+        split={!isTaskListDisplayed}
         tooltip={labels?.toolbar?.orderedList || 'Ordered list'}
         withTooltip={isWithTooltip}
         onClick={commands.toggleOrderedList}
       />
+
+      {isTaskListDisplayed && (
+        <ToolBarIconButton
+          display
+          split
+          disabled={!editor.can().toggleTaskList()}
+          icon={icons?.taskList?.src || TaskList}
+          iconSize={icons?.taskList?.size || 18}
+          name="taskList"
+          tooltip={labels?.toolbar?.taskList || 'Task list'}
+          withTooltip={isWithTooltip}
+          onClick={commands.toggleTaskList}
+        />
+      )}
 
       <ToolBarIconButton
         disabled={false}
