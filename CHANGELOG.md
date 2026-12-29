@@ -1,5 +1,12 @@
 # Changelog
 
+# [5.3.0](https://github.com/tiavina-mika/mui-tiptap-editor/compare/v5.2.0...v5.3.0) (2026-12-29)
+
+
+### Features
+
+* add highlight and task list ([#125](https://github.com/tiavina-mika/mui-tiptap-editor/issues/125)) ([7b0f5f8](https://github.com/tiavina-mika/mui-tiptap-editor/commit/7b0f5f84d7795752ec2fa151f0bdbf730d05600c))
+
 # [5.2.0](https://github.com/tiavina-mika/mui-tiptap-editor/compare/v5.1.2...v5.2.0) (2026-12-29)
 
 
