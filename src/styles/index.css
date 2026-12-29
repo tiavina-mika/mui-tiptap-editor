@@ -84,6 +84,11 @@ code {
 /* ---------------------------------- */
 /* ----------- text editor ---------- */
 /* ---------------------------------- */
+/* keeps the elements of the content, whatever their z-index, below the sticky toolbar */
+.tiptap.ProseMirror {
+  isolation: isolate;
+}
+
 /* Basic editor styles */
 .tiptap {
   border: none;
@@ -461,21 +466,10 @@ code {
   padding-left: calc(0.875rem * (var(--level) - 1));
   transition: all 0.2s cubic-bezier(0.65, 0.05, 0.36, 1);
 }
-.toc-items > div:hover {
-  background-color: #f1f3f5;
-}
 .toc-items .toc-empty-state {
-  color: #bdbdbd;
   user-select: none;
 }
-.toc-items .is-active a {
-  color: #9c27b0;
-}
-.toc-items .is-scrolled-over a {
-  color: #979797;
-}
 .toc-items a {
-  color: #000;
   display: flex;
   gap: 0.25rem;
   text-decoration: none;

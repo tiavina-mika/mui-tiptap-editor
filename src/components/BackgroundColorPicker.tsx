@@ -5,11 +5,12 @@ import { Editor, useEditorState } from '@tiptap/react';
 import { memo, useCallback, useState } from 'react';
 
 import type { Theme } from '@mui/material';
-import type { MouseEvent } from 'react';
+import type { MouseEvent, ReactNode } from 'react';
 
 import { BACKGROUND_COLORS } from '@/constants/toolbar/text-style.constants';
 import { getBorderColor } from '@/utils/app.utils';
 
+import ColorBar from './ColorBar';
 import ToolBarIconButton from './ToolBarIconButton';
 
 const classes = {
@@ -36,29 +37,20 @@ const classes = {
       ? `2px solid ${theme.palette.primary.main}`
       : `1px solid ${getBorderColor(theme)}`,
   }),
-  preview: (color: string) => ({
-    position: 'absolute' as const,
-    bottom: 7,
-    height: 3,
-    width: 14,
-    borderRadius: 3,
-    backgroundColor: color,
-  }),
 };
 
 type Props = {
   editor: Editor;
-  icon: string;
-  iconSize: number;
+  icon: ReactNode;
+  iconSize?: number;
   label: string;
   /** label of the button removing the current color */
   noColorLabel: string;
-  split?: boolean;
   withTooltip?: boolean;
 };
 
 const BackgroundColorPicker = ({
-  editor, icon, iconSize, label, noColorLabel, split = false, withTooltip = false,
+  editor, icon, iconSize, label, noColorLabel, withTooltip = false,
 }: Props) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
@@ -99,12 +91,11 @@ const BackgroundColorPicker = ({
         icon={icon}
         iconSize={iconSize}
         name="backgroundColor"
-        split={split}
         tooltip={label}
         withTooltip={withTooltip}
         onClick={handleOpen}
       >
-        {color && <span css={classes.preview(color)} />}
+        <ColorBar color={color} />
       </ToolBarIconButton>
       <Popover
         // the focus goes back to the text, not to the button, so the user can keep typing

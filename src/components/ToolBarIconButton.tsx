@@ -8,42 +8,41 @@ import { Fragment, memo } from 'react';
 import type { ToolbarItem } from '@/types/toolbar';
 import type { ReactNode } from 'react';
 
-import { getBorderColor } from '@/utils/app.utils';
+import { getBorderRadius, getPalette } from '@/utils/app.utils';
 
 import Icon from './Icon';
 
 const classes = {
-  button: (isActive: boolean, split: boolean) => (theme: Theme) => {
-    let backgroundColor = 'transparent';
-    const isLightMode = theme.palette.mode === 'light';
-
-    if (isActive) {
-      if (isLightMode) {
-        backgroundColor = theme.palette.grey[100];
-      } else {
-        backgroundColor = theme.palette.grey[800];
-      }
-    }
+  button: (isActive: boolean) => (theme: Theme) => {
+    const { primary, text } = getPalette(theme);
 
     return {
       position: 'relative' as const,
-      borderRadius: 0,
-      border: 'none',
-      borderRight: split ? `1px solid ${getBorderColor(theme)}` : 'none',
-      cursor: 'pointer',
-      height: 24,
-      width: 24,
-      padding: 18,
-      backgroundColor,
+      width: 32,
+      height: 32,
+      padding: 0,
+      borderRadius: getBorderRadius(theme),
+      color: text.primary,
+      backgroundColor: isActive ? `color-mix(in srgb, ${primary.main} 20%, transparent)` : 'transparent',
+      '&:hover': {
+        backgroundColor: isActive
+          ? `color-mix(in srgb, ${primary.main} 28%, transparent)`
+          : `color-mix(in srgb, ${text.primary} 9%, transparent)`,
+      },
       '&.Mui-disabled': {
+        color: text.primary,
         opacity: 0.4,
       },
     };
   },
-  splittedBorder: (theme: Theme) => {
-    return {
-      borderRight: '1px solid ' + getBorderColor(theme),
-    };
+  // covers the button, so that a click anywhere on it reaches the input
+  label: {
+    position: 'absolute' as const,
+    inset: 0,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    cursor: 'pointer',
   },
 };
 
@@ -57,9 +56,8 @@ const ToolBarIconButton = ({
   active,
   name,
   icon,
-  iconSize,
+  iconSize = 18,
   onClick,
-  split,
   children,
   withTooltip = false,
   tooltip,
@@ -84,7 +82,7 @@ const ToolBarIconButton = ({
   // if the menu has an id, we need to use a label (use htmlFor)
   const LabelComponent = id ? 'label' : Fragment;
   // label props if the menu has an id
-  const labelProps = id ? { htmlFor: id, css: { cursor: 'pointer' } } : {};
+  const labelProps = id ? { htmlFor: id, css: classes.label } : {};
 
   if (!editor) {
     return null;
@@ -95,16 +93,14 @@ const ToolBarIconButton = ({
   const component = (
     <span data-testid={name}>
       <IconButton
-        css={classes.button(isActive, !!split)}
+        aria-label={tooltip || name}
+        css={classes.button(isActive)}
         disabled={disabled}
         onClick={onClick}
       >
         <LabelComponent {...labelProps}>
-          {/* <Icon size={iconSize}>{icon}</Icon> */}
           <Icon size={iconSize}>
-            {typeof icon === 'string' ? (<img alt={name} src={icon} width={iconSize} />) : (
-              icon
-            )}
+            {typeof icon === 'string' ? <img alt="" src={icon} width={iconSize} /> : icon}
           </Icon>
         </LabelComponent>
         {/* component used with label */}

@@ -4,35 +4,10 @@ import { cx } from '@emotion/css';
 import { Editor, useCurrentEditor } from '@tiptap/react';
 import { useState, useCallback, useMemo } from 'react';
 
-import type { ToolbarProps } from '@/types/toolbar';
+import type { IEditorToolbar, ToolbarProps } from '@/types/toolbar';
 import type { Theme } from '@emotion/react';
 import type { MouseEvent } from 'react';
 
-import AlignCenter from '@/assets/icons/align-center.svg';
-import AlignJustify from '@/assets/icons/align-justify.svg';
-import AlignLeft from '@/assets/icons/align-left.svg';
-import AlignRight from '@/assets/icons/align-right.svg';
-import BackgroundColor from '@/assets/icons/background-color.svg';
-import Bold from '@/assets/icons/bold.svg';
-import BulletList from '@/assets/icons/bullet-list.svg';
-import Code from '@/assets/icons/code.svg';
-import CodeBlock from '@/assets/icons/codeblock.svg';
-import Highlight from '@/assets/icons/highlight.svg';
-import HorizontalRule from '@/assets/icons/horizontal-rule.svg';
-import Italic from '@/assets/icons/italic.svg';
-import Link from '@/assets/icons/link.svg';
-import Mention from '@/assets/icons/mention.svg';
-import OrderedList from '@/assets/icons/ordered-list.svg';
-import Picture from '@/assets/icons/picture.svg';
-import Quote from '@/assets/icons/quote.svg';
-import Redo from '@/assets/icons/redo.svg';
-import Strike from '@/assets/icons/strike.svg';
-import Table from '@/assets/icons/table.svg';
-import TaskList from '@/assets/icons/task-list.svg';
-import TextColor from '@/assets/icons/text-color.svg';
-import Underline from '@/assets/icons/underline.svg';
-import Undo from '@/assets/icons/undo.svg';
-import Youtube from '@/assets/icons/youtube.svg';
 import {
   FONT_FAMILY_OPTIONS,
   FONT_SIZE_OPTIONS,
@@ -41,7 +16,8 @@ import {
 import {
   checkIsValidUrl,
   defaultEditorToolbar,
-  getBorderColor,
+  getBorderRadius,
+  getPalette,
   showTextEditorToolbarMenu,
 } from '@/utils/app.utils';
 
@@ -51,56 +27,49 @@ import Heading from './Heading';
 import TableMenuDialog from './TableMenuDialog';
 import TextStyleSelect from './TextStyleSelect';
 import ToolBarIconButton from './ToolBarIconButton';
+import * as Icons from './ToolbarIcons';
+import ToolbarSeparator from './ToolbarSeparator';
 import UploadFile from './UploadFile';
 import YoutubeDialog from './YoutubeDialog';
 
-const classes = {
-  topToolbar: (theme: Theme) => ({
-    borderBottom: '1px solid ' + getBorderColor(theme),
-    paddingLeft: 8,
-    paddingRight: 8,
-    order: -1,
-  }),
-  bottomToolbar: (theme: Theme) => ({
-    marginTop: -1,
-    borderTop: '1px solid ' + getBorderColor(theme),
-    paddingLeft: 8,
-    paddingRight: 8,
-  }),
-  button: (isActive: boolean, split: boolean) => (theme: Theme) => {
-    let backgroundColor = 'transparent';
-    const isLightMode = theme.palette.mode === 'light';
+// declared once so that the memoized buttons receive the same object on every render
+const ALIGN_LEFT = { textAlign: 'left' };
+const ALIGN_CENTER = { textAlign: 'center' };
+const ALIGN_RIGHT = { textAlign: 'right' };
+const ALIGN_JUSTIFY = { textAlign: 'justify' };
 
-    if (isActive) {
-      if (isLightMode) {
-        backgroundColor = theme.palette.grey[100];
-      } else {
-        backgroundColor = theme.palette.grey[800];
-      }
-    }
+// one tinted bar, which stays in view while a long text scrolls
+const toolbarRoot = (position: 'top' | 'bottom') => (theme: Theme) => {
+  const { background, primary, text } = getPalette(theme);
 
-    return {
-      position: 'relative' as const,
-      borderRadius: 0,
-      border: 'none',
-      borderRight: split ? `1px solid ${getBorderColor(theme)}` : 'none',
-      cursor: 'pointer',
-      height: 24,
-      width: 24,
-      padding: 18,
-      backgroundColor,
-      '&.Mui-disabled': {
-        opacity: 0.4,
-      },
-    };
-  },
-  splittedBorder: (theme: Theme) => {
-    return {
-      borderRight: '1px solid ' + getBorderColor(theme),
-    };
-  },
+  return {
+    order: position === 'top' ? -1 : 0,
+    /*
+     * `:where` has no specificity, so any class given as `toolbarClassName` overrides these styles.
+     * Without the leading `*`, emotion adds the class of the element in front of it.
+     */
+    '*:where(&)': {
+      position: 'sticky' as const,
+      [position]: 8,
+      zIndex: 3,
+      gap: 2,
+      margin: 8,
+      padding: '4px 8px',
+      borderRadius: getBorderRadius(theme),
+      color: text.primary,
+      backgroundColor: `color-mix(in srgb, ${primary.main} 7%, ${background.paper})`,
+    },
+    // no button to display
+    '&:empty': {
+      display: 'none',
+    },
+  };
 };
 
+const classes = {
+  topToolbar: toolbarRoot('top'),
+  bottomToolbar: toolbarRoot('bottom'),
+};
 
 const Toolbar = ({
   // editor,
@@ -196,6 +165,9 @@ const Toolbar = ({
 
   const defaultStyleLabel = labels?.textStyle?.default || 'Default';
 
+  const hasAny = (...items: IEditorToolbar[]) =>
+    items.some((item) => showTextEditorToolbarMenu(toolbar, item));
+
   return (
     <div
       className={cx(className, 'flexRow center', type ? `${type}-menu` : '')}
@@ -207,13 +179,36 @@ const Toolbar = ({
           : undefined
       }
     >
+      {/* History */}
+      <ToolBarIconButton
+        disabled={!editor.can().undo()}
+        display={showTextEditorToolbarMenu(toolbar, 'history')}
+        icon={icons?.undo?.src || Icons.UndoIcon}
+        iconSize={icons?.undo?.size}
+        name="undo"
+        tooltip={labels?.toolbar?.undo || 'Undo'}
+        withTooltip={isWithTooltip}
+        onClick={commands.undo}
+      />
+
+      <ToolBarIconButton
+        disabled={!editor.can().redo()}
+        display={showTextEditorToolbarMenu(toolbar, 'history')}
+        icon={icons?.redo?.src || Icons.RedoIcon}
+        iconSize={icons?.redo?.size}
+        name="redo"
+        tooltip={labels?.toolbar?.redo || 'Redo'}
+        withTooltip={isWithTooltip}
+        onClick={commands.redo}
+      />
+      {hasAny('history') && <ToolbarSeparator />}
+
       {showTextEditorToolbarMenu(toolbar, 'heading') && (
-        <Heading split editor={editor} headingLabels={labels?.headings} />
+        <Heading editor={editor} headingLabels={labels?.headings} />
       )}
 
       {showTextEditorToolbarMenu(toolbar, 'fontFamily') && (
         <TextStyleSelect
-          split
           attribute="fontFamily"
           defaultLabel={defaultStyleLabel}
           editor={editor}
@@ -225,7 +220,6 @@ const Toolbar = ({
 
       {showTextEditorToolbarMenu(toolbar, 'fontSize') && (
         <TextStyleSelect
-          split
           attribute="fontSize"
           defaultLabel={defaultStyleLabel}
           editor={editor}
@@ -237,21 +231,24 @@ const Toolbar = ({
 
       {showTextEditorToolbarMenu(toolbar, 'lineHeight') && (
         <TextStyleSelect
-          split
           attribute="lineHeight"
           defaultLabel={defaultStyleLabel}
           editor={editor}
+          icon={icons?.lineHeight?.src || Icons.LineHeightIcon}
+          iconSize={icons?.lineHeight?.size}
           label={labels?.toolbar?.lineHeight || 'Line height'}
           options={LINE_HEIGHT_OPTIONS}
           withTooltip={isWithTooltip}
         />
       )}
 
+      {hasAny('heading', 'fontFamily', 'fontSize', 'lineHeight') && <ToolbarSeparator />}
+
       <ToolBarIconButton
         disabled={!editor.can().toggleBold()}
         display={showTextEditorToolbarMenu(toolbar, 'bold')}
-        icon={icons?.bold?.src || Bold}
-        iconSize={icons?.bold?.size || 10}
+        icon={icons?.bold?.src || Icons.BoldIcon}
+        iconSize={icons?.bold?.size}
         name="bold"
         tooltip={labels?.toolbar?.bold || 'Bold'}
         withTooltip={isWithTooltip}
@@ -261,8 +258,8 @@ const Toolbar = ({
       <ToolBarIconButton
         disabled={!editor.can().toggleItalic()}
         display={showTextEditorToolbarMenu(toolbar, 'italic')}
-        icon={icons?.italic?.src || Italic}
-        iconSize={icons?.italic?.size || 12}
+        icon={icons?.italic?.src || Icons.ItalicIcon}
+        iconSize={icons?.italic?.size}
         name="italic"
         tooltip={labels?.toolbar?.italic || 'Italic'}
         withTooltip={isWithTooltip}
@@ -272,8 +269,8 @@ const Toolbar = ({
       <ToolBarIconButton
         disabled={!editor.can().toggleStrike()}
         display={showTextEditorToolbarMenu(toolbar, 'strike')}
-        icon={icons?.strike?.src || Strike}
-        iconSize={icons?.strike?.size || 14}
+        icon={icons?.strike?.src || Icons.StrikeIcon}
+        iconSize={icons?.strike?.size}
         name="strike"
         tooltip={labels?.toolbar?.strike || 'Strike through'}
         withTooltip={isWithTooltip}
@@ -281,11 +278,10 @@ const Toolbar = ({
       />
 
       <ToolBarIconButton
-        split
         disabled={!editor.can().toggleUnderline()}
         display={showTextEditorToolbarMenu(toolbar, 'underline')}
-        icon={icons?.underline?.src || Underline}
-        iconSize={icons?.underline?.size || 13}
+        icon={icons?.underline?.src || Icons.UnderlineIcon}
+        iconSize={icons?.underline?.size}
         name="underline"
         tooltip={labels?.toolbar?.underline || 'Underline'}
         withTooltip={isWithTooltip}
@@ -293,10 +289,9 @@ const Toolbar = ({
       />
 
       <ToolBarIconButton
-        split
         display={showTextEditorToolbarMenu(toolbar, 'color')}
-        icon={icons?.color?.src || TextColor}
-        iconSize={icons?.color?.size || 24}
+        icon={icons?.color?.src || Icons.TextColorIcon}
+        iconSize={icons?.color?.size}
         id={colorId || 'color'}
         name="color"
         tooltip={labels?.toolbar?.color || 'Text Color'}
@@ -307,10 +302,9 @@ const Toolbar = ({
 
       {showTextEditorToolbarMenu(toolbar, 'backgroundColor') && (
         <BackgroundColorPicker
-          split
           editor={editor}
-          icon={icons?.backgroundColor?.src || BackgroundColor}
-          iconSize={icons?.backgroundColor?.size || 16}
+          icon={icons?.backgroundColor?.src || Icons.BackgroundColorIcon}
+          iconSize={icons?.backgroundColor?.size}
           label={labels?.toolbar?.backgroundColor || 'Background color'}
           noColorLabel={labels?.textStyle?.noColor || 'No color'}
           withTooltip={isWithTooltip}
@@ -320,10 +314,9 @@ const Toolbar = ({
       {showTextEditorToolbarMenu(toolbar, 'highlight') && (
         <ToolBarIconButton
           display
-          split
           disabled={!editor.can().toggleHighlight()}
-          icon={icons?.highlight?.src || Highlight}
-          iconSize={icons?.highlight?.size || 16}
+          icon={icons?.highlight?.src || Icons.HighlightIcon}
+          iconSize={icons?.highlight?.size}
           name="highlight"
           tooltip={labels?.toolbar?.highlight || 'Highlight'}
           withTooltip={isWithTooltip}
@@ -331,57 +324,68 @@ const Toolbar = ({
         />
       )}
 
+      {hasAny(
+        'bold',
+        'italic',
+        'strike',
+        'underline',
+        'color',
+        'backgroundColor',
+        'highlight'
+      ) && <ToolbarSeparator />}
+
       <ToolBarIconButton
+        active={ALIGN_LEFT}
         disabled={false}
         display={showTextEditorToolbarMenu(toolbar, 'align')}
-        icon={icons?.alignLeft?.src || AlignLeft}
-        iconSize={icons?.alignLeft?.size || 19}
-        isActive={editor.isActive({ textAlign: 'left' })}
+        icon={icons?.alignLeft?.src || Icons.AlignLeftIcon}
+        iconSize={icons?.alignLeft?.size}
         name="align-left"
         tooltip={labels?.toolbar?.alignLeft || 'Left align'}
         withTooltip={isWithTooltip}
         onClick={commands.setTextAlignLeft}
       />
       <ToolBarIconButton
+        active={ALIGN_CENTER}
         disabled={false}
         display={showTextEditorToolbarMenu(toolbar, 'align')}
-        icon={icons?.alignCenter?.src || AlignCenter}
-        iconSize={icons?.alignCenter?.size || 19}
-        isActive={editor.isActive({ textAlign: 'center' })}
+        icon={icons?.alignCenter?.src || Icons.AlignCenterIcon}
+        iconSize={icons?.alignCenter?.size}
         name="align-center"
         tooltip={labels?.toolbar?.alignCenter || 'Center align'}
         withTooltip={isWithTooltip}
         onClick={commands.setTextAlignCenter}
       />
       <ToolBarIconButton
+        active={ALIGN_RIGHT}
         disabled={false}
         display={showTextEditorToolbarMenu(toolbar, 'align')}
-        icon={icons?.alignRight?.src || AlignRight}
-        iconSize={icons?.alignRight?.size || 19}
-        isActive={editor.isActive({ textAlign: 'right' })}
+        icon={icons?.alignRight?.src || Icons.AlignRightIcon}
+        iconSize={icons?.alignRight?.size}
         name="align-right"
         tooltip={labels?.toolbar?.alignRight || 'Right align'}
         withTooltip={isWithTooltip}
         onClick={commands.setTextAlignRight}
       />
       <ToolBarIconButton
-        split
+        active={ALIGN_JUSTIFY}
         disabled={false}
         display={showTextEditorToolbarMenu(toolbar, 'align')}
-        icon={icons?.alignJustify?.src || AlignJustify}
-        iconSize={icons?.alignJustify?.size || 19}
-        isActive={editor.isActive({ textAlign: 'justify' })}
+        icon={icons?.alignJustify?.src || Icons.AlignJustifyIcon}
+        iconSize={icons?.alignJustify?.size}
         name="align-justify"
         tooltip={labels?.toolbar?.alignJustify || 'Justify align'}
         withTooltip={isWithTooltip}
         onClick={commands.setTextAlignJustify}
       />
 
+      {hasAny('align') && <ToolbarSeparator />}
+
       <ToolBarIconButton
         disabled={!editor.can().toggleBulletList()}
         display={showTextEditorToolbarMenu(toolbar, 'bulletList')}
-        icon={icons?.bulletList?.src || BulletList}
-        iconSize={icons?.bulletList?.size || 19}
+        icon={icons?.bulletList?.src || Icons.BulletListIcon}
+        iconSize={icons?.bulletList?.size}
         name="bulletList"
         tooltip={labels?.toolbar?.bulletList || 'Bullet list'}
         withTooltip={isWithTooltip}
@@ -391,10 +395,9 @@ const Toolbar = ({
       <ToolBarIconButton
         disabled={!editor.can().toggleOrderedList()}
         display={showTextEditorToolbarMenu(toolbar, 'orderedList')}
-        icon={icons?.orderedList?.src || OrderedList}
-        iconSize={icons?.orderedList?.size || 14}
+        icon={icons?.orderedList?.src || Icons.OrderedListIcon}
+        iconSize={icons?.orderedList?.size}
         name="orderedList"
-        split={!isTaskListDisplayed}
         tooltip={labels?.toolbar?.orderedList || 'Ordered list'}
         withTooltip={isWithTooltip}
         onClick={commands.toggleOrderedList}
@@ -403,10 +406,9 @@ const Toolbar = ({
       {isTaskListDisplayed && (
         <ToolBarIconButton
           display
-          split
           disabled={!editor.can().toggleTaskList()}
-          icon={icons?.taskList?.src || TaskList}
-          iconSize={icons?.taskList?.size || 18}
+          icon={icons?.taskList?.src || Icons.TaskListIcon}
+          iconSize={icons?.taskList?.size}
           name="taskList"
           tooltip={labels?.toolbar?.taskList || 'Task list'}
           withTooltip={isWithTooltip}
@@ -414,11 +416,13 @@ const Toolbar = ({
         />
       )}
 
+      {hasAny('bulletList', 'orderedList', 'taskList') && <ToolbarSeparator />}
+
       <ToolBarIconButton
         disabled={false}
         display={showTextEditorToolbarMenu(toolbar, 'link')}
-        icon={icons?.link?.src || Link}
-        iconSize={icons?.link?.size || 18}
+        icon={icons?.link?.src || Icons.LinkIcon}
+        iconSize={icons?.link?.size}
         name="link"
         tooltip={labels?.toolbar?.link || 'Link'}
         withTooltip={isWithTooltip}
@@ -428,8 +432,8 @@ const Toolbar = ({
       <ToolBarIconButton
         disabled={false}
         display={showTextEditorToolbarMenu(toolbar, 'image')}
-        icon={icons?.upload?.src || Picture}
-        iconSize={icons?.upload?.size || 16}
+        icon={icons?.upload?.src || Icons.PictureIcon}
+        iconSize={icons?.upload?.size}
         id="upload"
         name="upload"
         tooltip={labels?.toolbar?.upload || 'Upload image'}
@@ -441,8 +445,8 @@ const Toolbar = ({
       <ToolBarIconButton
         disabled={false}
         display={showTextEditorToolbarMenu(toolbar, 'mention')}
-        icon={icons?.mention?.src || Mention}
-        iconSize={icons?.mention?.size || 16}
+        icon={icons?.mention?.src || Icons.MentionIcon}
+        iconSize={icons?.mention?.size}
         name="mention"
         tooltip={labels?.toolbar?.mention || 'Mention user'}
         withTooltip={isWithTooltip}
@@ -450,11 +454,10 @@ const Toolbar = ({
       />
 
       <ToolBarIconButton
-        split
         disabled={false}
         display={showTextEditorToolbarMenu(toolbar, 'table')}
-        icon={icons?.table?.src || Table}
-        iconSize={icons?.table?.size || 18}
+        icon={icons?.table?.src || Icons.TableIcon}
+        iconSize={icons?.table?.size}
         name="table"
         tooltip={labels?.table?.table || 'Table'}
         withTooltip={isWithTooltip}
@@ -464,8 +467,8 @@ const Toolbar = ({
       <ToolBarIconButton
         disabled={false}
         display={showTextEditorToolbarMenu(toolbar, 'blockquote')}
-        icon={icons?.blockquote?.src || Quote}
-        iconSize={icons?.blockquote?.size || 16}
+        icon={icons?.blockquote?.src || Icons.QuoteIcon}
+        iconSize={icons?.blockquote?.size}
         name="blockquote"
         tooltip={labels?.toolbar?.blockquote || 'Block quote'}
         withTooltip={isWithTooltip}
@@ -475,8 +478,8 @@ const Toolbar = ({
       <ToolBarIconButton
         disabled={!editor.can().setHorizontalRule()}
         display={showTextEditorToolbarMenu(toolbar, 'horizontalRule')}
-        icon={icons?.horizontalRule?.src || HorizontalRule}
-        iconSize={icons?.horizontalRule?.size || 18}
+        icon={icons?.horizontalRule?.src || Icons.HorizontalRuleIcon}
+        iconSize={icons?.horizontalRule?.size}
         name="horizontalRule"
         tooltip={labels?.toolbar?.horizontalRule || 'Horizontal rule'}
         withTooltip={isWithTooltip}
@@ -486,8 +489,8 @@ const Toolbar = ({
       <ToolBarIconButton
         disabled={false}
         display={showTextEditorToolbarMenu(toolbar, 'codeBlock')}
-        icon={icons?.codeBlock?.src || CodeBlock}
-        iconSize={icons?.codeBlock?.size || 13.5}
+        icon={icons?.codeBlock?.src || Icons.CodeBlockIcon}
+        iconSize={icons?.codeBlock?.size}
         name="codeBlock"
         tooltip={labels?.toolbar?.codeBlock || 'Code block'}
         withTooltip={isWithTooltip}
@@ -495,11 +498,10 @@ const Toolbar = ({
       />
 
       <ToolBarIconButton
-        split
         disabled={false}
         display={showTextEditorToolbarMenu(toolbar, 'code')}
-        icon={icons?.inlineCode?.src || Code}
-        iconSize={icons?.inlineCode?.size || 18}
+        icon={icons?.inlineCode?.src || Icons.CodeIcon}
+        iconSize={icons?.inlineCode?.size}
         name="code"
         tooltip={labels?.toolbar?.inlineCode || 'Inline code'}
         withTooltip={isWithTooltip}
@@ -509,36 +511,12 @@ const Toolbar = ({
       <ToolBarIconButton
         disabled={false}
         display={showTextEditorToolbarMenu(toolbar, 'youtube')}
-        icon={icons?.youtube?.src || Youtube}
-        iconSize={icons?.youtube?.size || 18}
+        icon={icons?.youtube?.src || Icons.YoutubeIcon}
+        iconSize={icons?.youtube?.size}
         name="youtube"
         tooltip={labels?.toolbar?.youtube || 'Insert YouTube video'}
         withTooltip={isWithTooltip}
         onClick={toggleYoutubeDialog}
-      />
-
-      {/* History */}
-      <ToolBarIconButton
-        disabled={!editor.can().undo()}
-        display={showTextEditorToolbarMenu(toolbar, 'history')}
-        icon={icons?.undo?.src || Undo}
-        iconSize={icons?.undo?.size || 18}
-        name="undo"
-        tooltip={labels?.toolbar?.undo || 'Undo'}
-        withTooltip={isWithTooltip}
-        onClick={commands.undo}
-      />
-
-      <ToolBarIconButton
-        split
-        disabled={!editor.can().redo()}
-        display={showTextEditorToolbarMenu(toolbar, 'history')}
-        icon={icons?.redo?.src || Redo}
-        iconSize={icons?.redo?.size || 18}
-        name="redo"
-        tooltip={labels?.toolbar?.redo || 'Redo'}
-        withTooltip={isWithTooltip}
-        onClick={commands.redo}
       />
 
       {showTextEditorToolbarMenu(toolbar, 'youtube') && (

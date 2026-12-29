@@ -19,8 +19,8 @@ import { useEffect, useRef, useState } from 'react';
 
 import type { CodeBlockWithCopyProps } from '@/types/toolbar';
 
-import Check from '@/assets/icons/check.svg';
-import Copy from '@/assets/icons/copy.svg';
+import Icon from '@/components/Icon';
+import { CheckIcon, CopyIcon } from '@/components/ToolbarIcons';
 
 // eslint-disable-next-line react-refresh/only-export-components
 const CodeBlockWithCopy = ({ node }: any) => {
@@ -41,8 +41,10 @@ const CodeBlockWithCopy = ({ node }: any) => {
 
   return (
     <NodeViewWrapper className="code-block-root">
-      <button onClick={copyToClipboard}>
-        <img alt={isCopied ? 'copied' : 'copy'} src={isCopied ? Check : Copy} width="18" />
+      <button aria-label={isCopied ? 'copied' : 'copy'} type="button" onClick={copyToClipboard}>
+        <Icon size={16}>
+          {isCopied ? CheckIcon : CopyIcon}
+        </Icon>
       </button>
       <pre>
         <code>

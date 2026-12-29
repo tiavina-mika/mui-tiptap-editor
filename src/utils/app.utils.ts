@@ -36,6 +36,14 @@ export const defaultEditorToolbar: IEditorToolbar[] = [
   // "ai"
 ];
 
+/**
+ * Palette to use in styles: with `cssVariables`, the one of the theme only holds the default color
+ * scheme, whereas the CSS variables follow the scheme currently displayed
+ */
+export const getPalette = (theme: Theme) => (theme.vars || theme).palette;
+
+export const getBorderRadius = (theme: Theme) => (theme.vars || theme).shape.borderRadius;
+
 export const getBorderColor = (theme: Theme) => {
   return theme.palette.mode === 'light'
     ? theme.palette.grey[300]

@@ -20,10 +20,9 @@ import { useEffect, useState } from 'react';
 import type { Theme } from '@mui/material';
 import type { ChangeEvent } from 'react';
 
-import Add from '@/assets/icons/add.svg';
-import Close from '@/assets/icons/close.svg';
-import Edit from '@/assets/icons/edit.svg';
 import Dialog from '@/components/Dialog';
+import Icon from '@/components/Icon';
+import { AddIcon, CloseIcon, EditIcon } from '@/components/ToolbarIcons';
 import { checkAlt, checkLegend } from '@/utils/app.utils';
 
 type Props = {
@@ -36,37 +35,23 @@ type Props = {
 };
 
 const classes = {
-  imageTextRoot: (attrName: Props['attrName']) => (theme: Theme) => {
-    const values: Record<string, string | number> = {
-      position: 'absolute' as const,
-      left: 10,
-      maxWidth: 'calc(100% - 20px)',
-      padding: '0 4px',
-      border: '1px solid ' + theme.palette.divider,
-      backgroundColor: theme.palette.background.paper,
-      overflow: 'hidden',
-    };
-
-    if (attrName === 'title') { // title (label)
-      values.top = 10;
-    }
-    else { // alt
-      values.bottom = 10;
-    }
-
-    return values;
-  },
-  buttonIconSx: {
-    '& svg': { width: 18 },
-  },
-  addButton: {
+  imageTextRoot: (theme: Theme) => ({
+    maxWidth: '100%',
+    padding: '0 4px',
+    border: '1px solid ' + theme.palette.divider,
+    backgroundColor: theme.palette.background.paper,
+    overflow: 'hidden',
+  }),
+  addButton: (theme: Theme) => ({
+    gap: 4,
+    color: theme.palette.text.secondary,
     backgroundColor: 'transparent',
     border: 'none',
     cursor: 'pointer',
     borderRadius: 4,
     padding: '4px 4px 4px 12px !important',
     fontSize: '14px !important',
-  },
+  }),
   legend: (theme: Theme) => ({
     color: theme.palette.text.secondary,
   }),
@@ -150,7 +135,7 @@ const ImageText = ({
     <>
       <Stack
         className="tiptap-legend-text"
-        css={classes.imageTextRoot(attrName)}
+        css={classes.imageTextRoot}
         direction="row"
         spacing={0}
         sx={{
@@ -168,12 +153,14 @@ const ImageText = ({
             >
               <Typography>{value}</Typography>
               <IconButton
+                aria-label="edit"
                 size="small"
-                sx={classes.buttonIconSx}
                 type="button"
                 onClick={handleOpen}
               >
-                <img alt="edit" src={Edit} style={{ width: 18 }} />
+                <Icon>
+                  {EditIcon}
+                </Icon>
               </IconButton>
             </Stack>
           ) : (
@@ -181,22 +168,26 @@ const ImageText = ({
             (
               <button
                 className="flexRow itemsCenter"
-                css={[classes.buttonIconSx, classes.addButton]}
+                css={classes.addButton}
                 type="button"
                 onClick={handleOpen}
               >
-                <img alt="add" src={Add} style={{ width: 18, marginRight: 4 }} />
+                <Icon>
+                  {AddIcon}
+                </Icon>
                 <Typography css={classes.legend}>{label}</Typography>
               </button>
             )
           )}
         <IconButton
+          aria-label="close"
           size="small"
-          sx={classes.buttonIconSx}
           type="button"
           onClick={handleDelete}
         >
-          <img alt="close" src={Close} style={{ width: 18 }} />
+          <Icon>
+            {CloseIcon}
+          </Icon>
         </IconButton>
       </Stack>
       {/* dialog form */}

@@ -7,25 +7,21 @@ import { Editor, useEditorState } from '@tiptap/react';
 import { memo, useState } from 'react';
 
 import type { ITextEditorOption } from '@/types/text-editor';
-import type { Theme } from '@mui/material';
-import type { MouseEvent } from 'react';
-
-import ChevronDown from '@/assets/icons/chevron-down.svg';
-import { getBorderColor } from '@/utils/app.utils';
+import type { MouseEvent, ReactNode } from 'react';
 
 import Icon from './Icon';
+import { ChevronDownIcon } from './ToolbarIcons';
 
 const classes = {
-  root: (split: boolean) => (theme: Theme) => ({
+  root: {
     display: 'flex',
     alignItems: 'center',
-    alignSelf: 'stretch',
-    borderRight: split ? `1px solid ${getBorderColor(theme)}` : 'none',
-  }),
+  },
   button: {
     display: 'flex',
     gap: 8,
     minWidth: 0,
+    height: 32,
     paddingLeft: 8,
     paddingRight: 8,
     fontSize: 14,
@@ -47,16 +43,18 @@ type Props = {
   /** attribute of the `textStyle` mark to be edited */
   attribute: 'fontFamily' | 'fontSize' | 'lineHeight';
   options: ITextEditorOption[];
-  /** name of the control, also displayed when no value is set */
+  /** name of the control, also displayed when no value is set and there is no icon */
   label: string;
   /** label of the option removing the current value */
   defaultLabel: string;
-  split?: boolean;
+  /** displayed instead of the current value, which is then given by the tooltip and the menu */
+  icon?: ReactNode;
+  iconSize?: number;
   withTooltip?: boolean;
 };
 
 const TextStyleSelect = ({
-  editor, attribute, options, label, defaultLabel, split = false, withTooltip = false,
+  editor, attribute, options, label, defaultLabel, icon, iconSize = 18, withTooltip = false,
 }: Props) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
@@ -71,6 +69,7 @@ const TextStyleSelect = ({
   // pasted content can hold a value which is not in the options, so display it as it is
   const selectedOption = options.find((option) => !!value && option.value === removeQuotes(value));
   const currentLabel = selectedOption?.label ?? value ?? label;
+  const fullLabel = value ? `${label}: ${currentLabel}` : label;
 
   const handleOpen = (event: MouseEvent<HTMLElement>) => setAnchorEl(event.currentTarget);
 
@@ -87,14 +86,14 @@ const TextStyleSelect = ({
   };
 
   return (
-    <span css={classes.root(split)} data-testid={attribute}>
-      <Tooltip arrow title={withTooltip ? label : ''}>
+    <span css={classes.root} data-testid={attribute}>
+      <Tooltip arrow title={withTooltip ? (icon ? fullLabel : label) : ''}>
         {/* a disabled button fires no event, so the tooltip needs this wrapper */}
         <span>
           <Button
             aria-expanded={Boolean(anchorEl)}
             aria-haspopup="menu"
-            aria-label={value ? `${label}: ${currentLabel}` : label}
+            aria-label={fullLabel}
             color="inherit"
             css={classes.button}
             disabled={isDisabled}
@@ -102,9 +101,13 @@ const TextStyleSelect = ({
             variant="text"
             onClick={handleOpen}
           >
-            {currentLabel}
+            {icon ? (
+              <Icon size={iconSize}>
+                {typeof icon === 'string' ? <img alt="" src={icon} width={iconSize} /> : icon}
+              </Icon>
+            ) : currentLabel}
             <Icon>
-              <img alt="" src={ChevronDown} />
+              {ChevronDownIcon}
             </Icon>
           </Button>
         </span>

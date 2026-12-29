@@ -9,7 +9,8 @@ import {
 import type { Theme, DialogProps } from '@mui/material';
 import type { MouseEventHandler, ReactNode } from 'react';
 
-import Close from '@/assets/icons/close.svg';
+import Icon from './Icon';
+import { CloseIcon } from './ToolbarIcons';
 
 const classes = {
   dialog: (theme: Theme) => ({
@@ -67,12 +68,13 @@ const Dialog = ({
   const closeIcon = (
     <IconButton
       aria-label="close"
-      color="inherit"
       edge="start"
       sx={{ position: 'absolute', right: 0, top: 0 }}
       onClick={onClose}
     >
-      <img alt="close" src={Close} />
+      <Icon size={24}>
+        {CloseIcon}
+      </Icon>
     </IconButton>
   );
 

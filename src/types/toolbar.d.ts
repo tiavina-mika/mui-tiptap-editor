@@ -15,12 +15,10 @@ export type ToolbarItem = {
   onClick?: (event?: MouseEvent<HTMLElement>) => void;
   disabled?: boolean;
   tooltip?: string;
-  split?: boolean;
   id?: string;
   group?: string;
   active?: Record<string, any>;
   default?: boolean;
-  isActive?: boolean;
   withTooltip?: boolean;
   tooltip?: string;
 };
@@ -90,12 +88,13 @@ export type IEditorToolbar = `${EditorToolbarEnum}`;
 
 type Icon = {
   src: string;
-  size: number;
+  /** @default 18 */
+  size?: number;
 };
 
-// the font family, font size and line height are text dropdowns, without icon
+// the font family and font size are text dropdowns, without icon
 export type ToolbarIcons = Partial<
-  Record<Exclude<keyof IToolbar, 'fontFamily' | 'fontSize' | 'lineHeight'>, Icon>
+  Record<Exclude<keyof IToolbar, 'fontFamily' | 'fontSize'>, Icon>
 >;
 
 export type ToolbarProps = {

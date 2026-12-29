@@ -1,5 +1,6 @@
 /* eslint-disable import/no-named-as-default */
 'use client';
+import { cx } from '@emotion/css';
 import Code from '@tiptap/extension-code';
 import Document from '@tiptap/extension-document';
 import Heading from '@tiptap/extension-heading';
@@ -33,6 +34,7 @@ import type { EditorProps } from '@tiptap/pm/view';
 import type { AnyExtension, EditorOptions, EditorEvents } from '@tiptap/react';
 
 import { type ToCItemType } from '@/components/tableOfContent/ToC';
+import { STICKY_TOOLBAR_SPACE } from '@/constants/toolbar/toolbar.constants';
 import { getCharacterLimit, LOADED_CONTENT_META } from '@/extensions/CharacterLimit';
 import { getCodeBlockWithCopy } from '@/extensions/CodeBlockWithCopy';
 import { CustomHighlight } from '@/extensions/CustomHighlight';
@@ -120,14 +122,36 @@ const extensions = [
    */
 ];
 
-/*
- * Applied to every `editorProps` passed to `useEditor`/`setOptions` — `Editor.setOptions`
- * replaces `editorProps` wholesale rather than merging it (see @tiptap/core), so omitting this
- * from any call site below would silently drop HTML-paste support after the first tab/editable
- * change.
+/**
+ * Merge the props required by the editor with the ones of the consumer.
+ * `Editor.setOptions` replaces `editorProps` wholesale rather than merging it, so everything the
+ * editor needs (HTML-paste support, class of the field) has to be in this single object.
  */
-const baseEditorProps: EditorProps = {
-  clipboardTextParser: clipboardTextParser as EditorProps['clipboardTextParser'],
+const getEditorProps = (
+  className: string,
+  toolbarPosition: 'top' | 'bottom',
+  consumerProps?: EditorProps
+): EditorProps => {
+  const consumerAttributes = consumerProps?.attributes;
+  const withClassName = (attributes: Record<string, string | undefined> = {}) => ({
+    ...attributes,
+    class: cx(className, attributes.class),
+  });
+
+  // the text would otherwise be typed behind the sticky toolbar
+  const getScrollSpace = (space: number) => ({
+    top: space, right: space, bottom: space, left: space, [toolbarPosition]: STICKY_TOOLBAR_SPACE,
+  });
+
+  return {
+    scrollThreshold: getScrollSpace(0),
+    scrollMargin: getScrollSpace(5),
+    clipboardTextParser: clipboardTextParser as EditorProps['clipboardTextParser'],
+    ...consumerProps,
+    attributes: typeof consumerAttributes === 'function'
+      ? (state) => withClassName(consumerAttributes(state))
+      : withClassName(consumerAttributes),
+  };
 };
 
 export type TextEditorProps = {
@@ -205,6 +229,12 @@ export type TextEditorProps = {
    */
   characterLimit?: number;
 
+  /**
+   * side of the field covered by the sticky toolbar
+   * @default 'bottom'
+   */
+  toolbarPosition?: 'top' | 'bottom';
+
   onChangeTableOfContents?: (items: ToCItemType[]) => void;
 } & Partial<EditorOptions>;
 
@@ -222,7 +252,9 @@ export const useTextEditor = ({
   codeBlock,
   id,
   characterLimit,
+  toolbarPosition = 'bottom',
   onChangeTableOfContents,
+  editorProps: consumerEditorProps,
   ...editorOptions
 }: TextEditorProps) => {
   /*
@@ -296,13 +328,29 @@ export const useTextEditor = ({
     ]
   );
 
+  const isEditing = editable && tab === 'editor';
+
+  /*
+   * Given to `useEditor` instead of being set afterwards with `setOptions`: `useEditor` compares its
+   * options with the ones of the editor on every render, and puts its own back when they differ. The
+   * class would then be lost, with the padding and the minimum height of the field, on the first keystroke.
+   */
+  const editorProps = useMemo(
+    () => getEditorProps(
+      isEditing ? 'mui-tiptap-input' : 'mui-tiptap-input mui-tiptap-input-preview',
+      toolbarPosition,
+      consumerEditorProps
+    ),
+    [isEditing, toolbarPosition, consumerEditorProps]
+  );
+
   const editor = useEditor({
     content: value,
     immediatelyRender: false,
     shouldRerenderOnTransaction: true,
     autofocus: false,
     extensions: dynamicExtensions,
-    editorProps: baseEditorProps,
+    editorProps,
     /*
      * The `onUpdate` function in the `useTextEditor` hook is a callback that is triggered whenever the
      * editor content is updated. Here's a breakdown of what it does:
@@ -349,45 +397,12 @@ export const useTextEditor = ({
   }, [editor, value, editable, tab]);
 
   /**
-   * change the editable state of the editor on the fly
-   * for every tab change
-   */
-  /*
-   * Risky change: `theme` and `id` were previously listed as dependencies but never read in
-   * this effect body — `useTheme()` returns a new object reference on every theme change, so
-   * the effect was re-running (and calling `setOptions`/`updateState`) on every theme toggle for
-   * no reason. Dropped both from the array below; double check nothing relied on this effect
-   * re-running on a theme or `id` change if something looks off later.
+   * change the editable state of the editor on the fly, for every tab change:
+   * `useEditor` always keeps the current state of the editor instead of the one of its options
    */
   useEffect(() => {
-    // preview tab or not editable
-    if (editable) {
-      const className =
-        tab === 'editor'
-          ? 'mui-tiptap-input'
-          : 'mui-tiptap-input mui-tiptap-input-preview';
-
-      // editor tab
-      editor?.setOptions({
-        editable: tab === 'editor',
-        editorProps: {
-          ...baseEditorProps,
-          attributes: { class: className },
-        },
-      });
-      return;
-    }
-
-    editor?.setOptions({
-      editable: false,
-      editorProps: {
-        ...baseEditorProps,
-        attributes: {
-          class: 'mui-tiptap-input mui-tiptap-input-preview',
-        },
-      },
-    });
-  }, [editor, tab, editable]);
+    editor?.setOptions({ editable: isEditing });
+  }, [editor, isEditing]);
 
   return editor;
 };
