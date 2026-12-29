@@ -200,11 +200,13 @@ import { TextEditorReadOnly } from 'mui-tiptap-editor';
   <TextEditor toolbar={['bold', 'italic', 'underline']} />
 ```
 
-The `fontFamily`, `fontSize`, `lineHeight`, `backgroundColor` and `horizontalRule` menus are not displayed by default, add them explicitly:
+The `fontFamily`, `fontSize`, `lineHeight`, `backgroundColor`, `horizontalRule`, `highlight` and `taskList` menus are not displayed by default, add them explicitly:
 
 ```tsx
-  <TextEditor toolbar={['fontFamily', 'fontSize', 'lineHeight', 'bold', 'color', 'backgroundColor', 'horizontalRule']} />
+  <TextEditor toolbar={['fontFamily', 'fontSize', 'lineHeight', 'bold', 'color', 'backgroundColor', 'horizontalRule', 'highlight', 'taskList']} />
 ```
+
+Their keyboard shortcuts work even when the buttons are hidden: type `==text==` to highlight, or `[ ]` followed by a space to start a task list.
 
 ### Character count
 

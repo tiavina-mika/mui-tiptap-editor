@@ -48,6 +48,8 @@ const customLabels: ILabels = {
     lineHeight: 'Interligne',
     backgroundColor: 'Couleur de fond',
     horizontalRule: 'Ligne horizontale',
+    highlight: 'Surligner',
+    taskList: 'Liste de tâches',
   },
   headings: {
     normalText: 'Text normal',

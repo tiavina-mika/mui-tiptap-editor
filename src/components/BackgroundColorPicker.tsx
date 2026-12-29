@@ -77,7 +77,12 @@ const BackgroundColorPicker = ({
   const handleClose = () => setAnchorEl(null);
 
   const handleSelect = (newColor: string) => {
-    editor.chain().focus().setBackgroundColor(newColor).run();
+    const chain = editor.chain().focus();
+
+    // both color the background, so the last one chosen wins (the highlight is not always loaded)
+    if (editor.schema.marks.highlight) chain.unsetHighlight();
+
+    chain.setBackgroundColor(newColor).run();
     handleClose();
   };
 

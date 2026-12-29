@@ -43,6 +43,25 @@ export const TextStyles: StoryObj<typeof TextEditor> = {
   },
 };
 
+export const HighlightAndTaskList: StoryObj<typeof TextEditor> = {
+  args: {
+    value: `
+      <p>Some <mark>highlighted</mark> text</p>
+      <ul data-type="taskList">
+        <li data-type="taskItem" data-checked="true"><p>Done</p></li>
+        <li data-type="taskItem" data-checked="false"><p>To do</p></li>
+      </ul>
+    `,
+    toolbar: ['bold', 'highlight', 'bulletList', 'orderedList', 'taskList'],
+  },
+  argTypes: {
+    toolbar: {
+      control: { type: 'check' },
+      options: toolbarOptions,
+    },
+  },
+};
+
 export const ToolbarPosition: StoryObj<typeof TextEditor> = {
   args: {
     placeholder: 'Start typing here...',

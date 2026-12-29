@@ -5080,6 +5080,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tiptap/extension-highlight@npm:^3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/extension-highlight@npm:3.35.3"
+  peerDependencies:
+    "@tiptap/core": 3.35.3
+  checksum: 10c0/9b2739c0eb8c336a24930cbebb3b8b0a577d2527e3ee2543025c5d5f62b9b30cdb692f5f869922de991ce8ee56a9f08e340068c737ed4662eacb56a145ad6512
+  languageName: node
+  linkType: hard
+
 "@tiptap/extension-horizontal-rule@npm:3.35.3":
   version: 3.35.3
   resolution: "@tiptap/extension-horizontal-rule@npm:3.35.3"
@@ -5138,7 +5147,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tiptap/extension-list@npm:3.35.3":
+"@tiptap/extension-list@npm:3.35.3, @tiptap/extension-list@npm:^3.35.3":
   version: 3.35.3
   resolution: "@tiptap/extension-list@npm:3.35.3"
   peerDependencies:
@@ -12821,8 +12830,10 @@ __metadata:
     "@tiptap/extension-code-block-lowlight": "npm:^3.35.3"
     "@tiptap/extension-floating-menu": "npm:^3.35.3"
     "@tiptap/extension-heading": "npm:^3.35.3"
+    "@tiptap/extension-highlight": "npm:^3.35.3"
     "@tiptap/extension-image": "npm:^3.35.3"
     "@tiptap/extension-link": "npm:^3.35.3"
+    "@tiptap/extension-list": "npm:^3.35.3"
     "@tiptap/extension-mention": "npm:^3.35.3"
     "@tiptap/extension-table": "npm:^3.35.3"
     "@tiptap/extension-table-of-contents": "npm:^3.35.3"

@@ -4,6 +4,7 @@ import Code from '@tiptap/extension-code';
 import Document from '@tiptap/extension-document';
 import Heading from '@tiptap/extension-heading';
 import Link from '@tiptap/extension-link';
+import { TaskItem, TaskList } from '@tiptap/extension-list';
 import ListItem from '@tiptap/extension-list-item';
 import Paragraph from '@tiptap/extension-paragraph';
 import { TableKit } from '@tiptap/extension-table';
@@ -34,6 +35,7 @@ import type { AnyExtension, EditorOptions, EditorEvents } from '@tiptap/react';
 import { type ToCItemType } from '@/components/tableOfContent/ToC';
 import { getCharacterLimit, LOADED_CONTENT_META } from '@/extensions/CharacterLimit';
 import { getCodeBlockWithCopy } from '@/extensions/CodeBlockWithCopy';
+import { CustomHighlight } from '@/extensions/CustomHighlight';
 import getCustomImage from '@/extensions/CustomImage';
 import { getCustomMention } from '@/extensions/CustomMention';
 import { clipboardTextParser } from '@/utils/paste.utils';
@@ -99,6 +101,13 @@ const extensions = [
   TableKit.configure({
     table: { resizable: true },
   }),
+  /*
+   * Always loaded, even when their toolbar buttons are not displayed: without them, the highlights
+   * and the checkboxes of an existing content would be lost, including in read-only mode.
+   */
+  CustomHighlight,
+  TaskList,
+  TaskItem.configure({ nested: true }),
   Gapcursor,
   Youtube,
   TextAlign.configure({

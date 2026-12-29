@@ -53,6 +53,8 @@ export interface IToolbar {
   lineHeight?: string;
   backgroundColor?: string;
   horizontalRule?: string;
+  highlight?: string;
+  taskList?: string;
 }
 
 enum EditorToolbarEnum {
@@ -79,7 +81,9 @@ enum EditorToolbarEnum {
   fontSize = 'fontSize',
   lineHeight = 'lineHeight',
   backgroundColor = 'backgroundColor',
-  horizontalRule = 'horizontalRule'
+  horizontalRule = 'horizontalRule',
+  highlight = 'highlight',
+  taskList = 'taskList'
 }
 
 export type IEditorToolbar = `${EditorToolbarEnum}`;
@@ -107,10 +111,11 @@ export type ToolbarProps = {
    * "heading", "bold", "italic", "strike", "link", "underline", "image", "code",
    * "orderedList", "bulletList", "align", "codeBlock", "blockquote", "table",
    * "history", "youtube", "color", "mention",
-   * "fontFamily", "fontSize", "lineHeight", "backgroundColor", "horizontalRule"
+   * "fontFamily", "fontSize", "lineHeight", "backgroundColor", "horizontalRule",
+   * "highlight", "taskList"
    * ]
    *
-   * @default all, except those of the last line
+   * @default all, except those of the last two lines
    */
   toolbar?: IEditorToolbar[];
   /**
