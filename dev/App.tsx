@@ -4,9 +4,9 @@ import {
   Container,
   CssBaseline,
   ThemeProvider,
-  createTheme,
 } from '@mui/material';
 import TextEditor from '../src/pages/TextEditor';
+import { defaultEditorToolbar } from '../src/utils/app.utils';
 import { lightTheme } from './theme';
 const mentions = [
   { label: 'Lea Thompson', value: 'xxxx1' },
@@ -74,6 +74,15 @@ const App = () => {
             placeholder="Enter your content here"
             tableOfContentPosition="right"
             toolbarPosition="top"
+            toolbar={[
+              ...defaultEditorToolbar,
+              'fontFamily',
+              'fontSize',
+              'lineHeight',
+              'backgroundColor',
+              'horizontalRule',
+            ]}
+            withCharacterCount
             user={currentUser}
             labels={{
               editor: {
@@ -102,6 +111,19 @@ const App = () => {
                 mention: 'Mention',
                 color: 'Couleur du texte',
                 upload: 'Ajouter une image',
+                fontFamily: 'Police',
+                fontSize: 'Taille de police',
+                lineHeight: 'Interligne',
+                backgroundColor: 'Couleur de fond',
+                horizontalRule: 'Ligne horizontale',
+              },
+              textStyle: {
+                default: 'Par défaut',
+                noColor: 'Aucune couleur',
+              },
+              characterCount: {
+                characters: 'caractères',
+                words: 'mots',
               },
               headings: {
                 normalText: 'Text normal',

@@ -68,6 +68,16 @@ interface ITableOfContents {
   noContentLabel: string;
 }
 
+interface ITextStyle {
+  default: string;
+  noColor: string;
+}
+
+interface ICharacterCount {
+  characters: string;
+  words: string;
+}
+
 type IRequiredLabels = {
   /**
    * Editor and Preview tabs labels
@@ -101,6 +111,14 @@ type IRequiredLabels = {
    * Table of Contents labels
    */
   tableOfContent: ITableOfContents;
+  /**
+   * Labels of the options removing a text style (font family, font size, background color, etc.)
+   */
+  textStyle: ITextStyle;
+  /**
+   * Character and word count labels
+   */
+  characterCount: ICharacterCount;
 };
 
 export type ILabels = DeepPartial<IRequiredLabels>;

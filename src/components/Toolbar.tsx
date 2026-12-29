@@ -12,10 +12,12 @@ import AlignCenter from '@/assets/icons/align-center.svg';
 import AlignJustify from '@/assets/icons/align-justify.svg';
 import AlignLeft from '@/assets/icons/align-left.svg';
 import AlignRight from '@/assets/icons/align-right.svg';
+import BackgroundColor from '@/assets/icons/background-color.svg';
 import Bold from '@/assets/icons/bold.svg';
 import BulletList from '@/assets/icons/bullet-list.svg';
 import Code from '@/assets/icons/code.svg';
 import CodeBlock from '@/assets/icons/codeblock.svg';
+import HorizontalRule from '@/assets/icons/horizontal-rule.svg';
 import Italic from '@/assets/icons/italic.svg';
 import Link from '@/assets/icons/link.svg';
 import Mention from '@/assets/icons/mention.svg';
@@ -30,15 +32,22 @@ import Underline from '@/assets/icons/underline.svg';
 import Undo from '@/assets/icons/undo.svg';
 import Youtube from '@/assets/icons/youtube.svg';
 import {
+  FONT_FAMILY_OPTIONS,
+  FONT_SIZE_OPTIONS,
+  LINE_HEIGHT_OPTIONS,
+} from '@/constants/toolbar/text-style.constants';
+import {
   checkIsValidUrl,
   defaultEditorToolbar,
   getBorderColor,
   showTextEditorToolbarMenu,
 } from '@/utils/app.utils';
 
+import BackgroundColorPicker from './BackgroundColorPicker';
 import ColorPicker from './ColorPicker';
 import Heading from './Heading';
 import TableMenuDialog from './TableMenuDialog';
+import TextStyleSelect from './TextStyleSelect';
 import ToolBarIconButton from './ToolBarIconButton';
 import UploadFile from './UploadFile';
 import YoutubeDialog from './YoutubeDialog';
@@ -141,6 +150,7 @@ const Toolbar = ({
       toggleOrderedList: () => editor.chain().focus().toggleOrderedList().run(),
       insertMention: () => editor.chain().focus().insertContent('@').run(),
       toggleBlockquote: () => editor.chain().focus().toggleBlockquote().run(),
+      setHorizontalRule: () => editor.chain().focus().setHorizontalRule().run(),
       toggleCodeBlock: () => editor.chain().focus().toggleCodeBlock().run(),
       toggleCode: () => editor.chain().focus().toggleCode().run(),
       undo: () => editor.chain().focus().undo().run(),
@@ -178,6 +188,8 @@ const Toolbar = ({
     return type === 'toolbar';
   }, [type]);
 
+  const defaultStyleLabel = labels?.textStyle?.default || 'Default';
+
   return (
     <div
       className={cx(className, 'flexRow center', type ? `${type}-menu` : '')}
@@ -191,6 +203,42 @@ const Toolbar = ({
     >
       {showTextEditorToolbarMenu(toolbar, 'heading') && (
         <Heading split editor={editor} headingLabels={labels?.headings} />
+      )}
+
+      {showTextEditorToolbarMenu(toolbar, 'fontFamily') && (
+        <TextStyleSelect
+          split
+          attribute="fontFamily"
+          defaultLabel={defaultStyleLabel}
+          editor={editor}
+          label={labels?.toolbar?.fontFamily || 'Font'}
+          options={FONT_FAMILY_OPTIONS}
+          withTooltip={isWithTooltip}
+        />
+      )}
+
+      {showTextEditorToolbarMenu(toolbar, 'fontSize') && (
+        <TextStyleSelect
+          split
+          attribute="fontSize"
+          defaultLabel={defaultStyleLabel}
+          editor={editor}
+          label={labels?.toolbar?.fontSize || 'Font size'}
+          options={FONT_SIZE_OPTIONS}
+          withTooltip={isWithTooltip}
+        />
+      )}
+
+      {showTextEditorToolbarMenu(toolbar, 'lineHeight') && (
+        <TextStyleSelect
+          split
+          attribute="lineHeight"
+          defaultLabel={defaultStyleLabel}
+          editor={editor}
+          label={labels?.toolbar?.lineHeight || 'Line height'}
+          options={LINE_HEIGHT_OPTIONS}
+          withTooltip={isWithTooltip}
+        />
       )}
 
       <ToolBarIconButton
@@ -250,6 +298,18 @@ const Toolbar = ({
       >
         <ColorPicker editor={editor} id={colorId || 'color'} />
       </ToolBarIconButton>
+
+      {showTextEditorToolbarMenu(toolbar, 'backgroundColor') && (
+        <BackgroundColorPicker
+          split
+          editor={editor}
+          icon={icons?.backgroundColor?.src || BackgroundColor}
+          iconSize={icons?.backgroundColor?.size || 16}
+          label={labels?.toolbar?.backgroundColor || 'Background color'}
+          noColorLabel={labels?.textStyle?.noColor || 'No color'}
+          withTooltip={isWithTooltip}
+        />
+      )}
 
       <ToolBarIconButton
         disabled={false}
@@ -376,6 +436,17 @@ const Toolbar = ({
         tooltip={labels?.toolbar?.blockquote || 'Block quote'}
         withTooltip={isWithTooltip}
         onClick={commands.toggleBlockquote}
+      />
+
+      <ToolBarIconButton
+        disabled={!editor.can().setHorizontalRule()}
+        display={showTextEditorToolbarMenu(toolbar, 'horizontalRule')}
+        icon={icons?.horizontalRule?.src || HorizontalRule}
+        iconSize={icons?.horizontalRule?.size || 18}
+        name="horizontalRule"
+        tooltip={labels?.toolbar?.horizontalRule || 'Horizontal rule'}
+        withTooltip={isWithTooltip}
+        onClick={commands.setHorizontalRule}
       />
 
       <ToolBarIconButton

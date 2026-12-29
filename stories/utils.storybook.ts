@@ -17,4 +17,9 @@ export const toolbarOptions = [
   'youtube',
   'color',
   'mention',
+  'fontFamily',
+  'fontSize',
+  'lineHeight',
+  'backgroundColor',
+  'horizontalRule',
 ];

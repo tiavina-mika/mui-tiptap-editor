@@ -29,6 +29,7 @@ A customizable and easy to use <a href="https://tiptap.dev/">Tiptap</a> styled W
     - [Read only](#read-only)
   - [Customization](#customization)
     - [Toolbar](#toolbar)
+    - [Character count](#character-count)
     - [Override labels](#override-labels)
     - [Override icons](#override-icons)
     - [Styles](#styles)
@@ -199,6 +200,20 @@ import { TextEditorReadOnly } from 'mui-tiptap-editor';
   <TextEditor toolbar={['bold', 'italic', 'underline']} />
 ```
 
+The `fontFamily`, `fontSize`, `lineHeight`, `backgroundColor` and `horizontalRule` menus are not displayed by default, add them explicitly:
+
+```tsx
+  <TextEditor toolbar={['fontFamily', 'fontSize', 'lineHeight', 'bold', 'color', 'backgroundColor', 'horizontalRule']} />
+```
+
+### Character count
+
+```tsx
+  <TextEditor withCharacterCount characterLimit={500} />
+```
+
+The limit applies to what the user types or pastes. A `value` which is already longer is displayed entirely, never truncated.
+
 ### Override labels
 ```tsx
 import { TextEditor, type ILabels } from 'mui-tiptap-editor';
@@ -328,6 +343,8 @@ import './index.css';
 |disableTableOfContents|`boolean`|false| If true, the table of contents is hidden.
 |tableOfContentPosition|`top, left or right`|right| Position of the table of contents (Only if `disableTableOfContents` is false).
 |icons|`ToolbarIcons`|empty| Override default toolbar icons.
+|withCharacterCount|`boolean`|false| Show the number of characters and words below the editor.
+|characterLimit|`number`|undefined| Maximum number of characters the user can type or paste. Read once, when the editor is created.
 |...all tiptap features|[EditorOptions](https://github.com/ueberdosis/tiptap/blob/e73073c02069393d858ca7d8c44b56a651417080/packages/core/src/types.ts#L52)|empty| Can access to all tiptap `useEditor` props|
 
 See [`here`](https://github.com/tiavina-mika/mui-tiptap-editor/blob/main/src/types/text-editor.d.ts) how to use all the `TextEditor` props.

@@ -47,3 +47,18 @@ export const WithoutTabs: StoryObj<typeof TextEditor> = {
     disableTabs: true,
   },
 };
+
+export const WithCharacterCount: StoryObj<typeof TextEditor> = {
+  args: {
+    placeholder: 'Start typing here...',
+    withCharacterCount: true,
+  },
+};
+
+export const WithCharacterLimit: StoryObj<typeof TextEditor> = {
+  args: {
+    placeholder: 'Start typing here...',
+    withCharacterCount: true,
+    characterLimit: 20,
+  },
+};
