@@ -139,10 +139,11 @@ export type TextEditorProps = {
    * Possible values are: [
    * "heading", "bold", "italic", "strike", "link", "underline", "image", "code",
    * "orderedList", "bulletList", "align", "codeBlock", "blockquote", "table",
-   * "history", "youtube", "color", "mention"
+   * "history", "youtube", "color", "mention",
+   * "fontFamily", "fontSize", "lineHeight", "backgroundColor", "horizontalRule"
    * ]
    *
-   * @default all
+   * @default all, except those of the last line
    */
   toolbar?: IEditorToolbar[];
 
@@ -230,4 +231,16 @@ export type TextEditorProps = {
    * @example { bold: 'https://mydomain.com/my-bold-icon.svg' }
    */
   icons?: ToolbarIcons;
+  /**
+   * If true, the number of characters and words is displayed below the editor
+   * @default false
+   */
+  withCharacterCount?: boolean;
+  /**
+   * Maximum number of characters the user can type or paste
+   * A longer `value` is still displayed entirely, it is never truncated
+   * NOTE: it is read once, when the editor is created
+   * @default undefined (no limit)
+   */
+  characterLimit?: number;
 } & Partial<EditorOptions>;

@@ -8,6 +8,11 @@ type FileValidationOutput = {
   message: string;
 };
 
+/*
+ * "fontFamily", "fontSize", "lineHeight", "backgroundColor" and "horizontalRule" are left out on
+ * purpose: adding them here would make new buttons appear in every application already using the
+ * default toolbar.
+ */
 export const defaultEditorToolbar: IEditorToolbar[] = [
   'heading',
   'bold',

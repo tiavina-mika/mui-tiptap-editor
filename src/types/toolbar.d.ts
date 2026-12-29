@@ -47,6 +47,12 @@ export interface IToolbar {
   undo: string;
   redo: string;
   mention: string;
+  // optional, so that an existing object typed as `IToolbar` stays valid
+  fontFamily?: string;
+  fontSize?: string;
+  lineHeight?: string;
+  backgroundColor?: string;
+  horizontalRule?: string;
 }
 
 enum EditorToolbarEnum {
@@ -68,7 +74,12 @@ enum EditorToolbarEnum {
   youtube = 'youtube',
   color = 'color',
   mention = 'mention',
-  upload = 'upload'
+  upload = 'upload',
+  fontFamily = 'fontFamily',
+  fontSize = 'fontSize',
+  lineHeight = 'lineHeight',
+  backgroundColor = 'backgroundColor',
+  horizontalRule = 'horizontalRule'
 }
 
 export type IEditorToolbar = `${EditorToolbarEnum}`;
@@ -78,9 +89,10 @@ type Icon = {
   size: number;
 };
 
-export type ToolbarIcons = {
-  [K in keyof IToolbar]?: Icon;
-};
+// the font family, font size and line height are text dropdowns, without icon
+export type ToolbarIcons = Partial<
+  Record<Exclude<keyof IToolbar, 'fontFamily' | 'fontSize' | 'lineHeight'>, Icon>
+>;
 
 export type ToolbarProps = {
   // editor: Editor;
@@ -94,10 +106,11 @@ export type ToolbarProps = {
    * possible values are: [
    * "heading", "bold", "italic", "strike", "link", "underline", "image", "code",
    * "orderedList", "bulletList", "align", "codeBlock", "blockquote", "table",
-   * "history", "youtube", "color", "mention"
+   * "history", "youtube", "color", "mention",
+   * "fontFamily", "fontSize", "lineHeight", "backgroundColor", "horizontalRule"
    * ]
    *
-   * @default all
+   * @default all, except those of the last line
    */
   toolbar?: IEditorToolbar[];
   /**

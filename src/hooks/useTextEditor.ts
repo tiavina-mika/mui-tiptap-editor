@@ -32,6 +32,7 @@ import type { EditorProps } from '@tiptap/pm/view';
 import type { AnyExtension, EditorOptions, EditorEvents } from '@tiptap/react';
 
 import { type ToCItemType } from '@/components/tableOfContent/ToC';
+import { getCharacterLimit, LOADED_CONTENT_META } from '@/extensions/CharacterLimit';
 import { getCodeBlockWithCopy } from '@/extensions/CodeBlockWithCopy';
 import getCustomImage from '@/extensions/CustomImage';
 import { getCustomMention } from '@/extensions/CustomMention';
@@ -189,6 +190,12 @@ export type TextEditorProps = {
    */
   codeBlock?: CodeBlockWithCopyProps;
 
+  /**
+   * maximum number of characters the user can type or paste
+   * @default undefined
+   */
+  characterLimit?: number;
+
   onChangeTableOfContents?: (items: ToCItemType[]) => void;
 } & Partial<EditorOptions>;
 
@@ -205,6 +212,7 @@ export const useTextEditor = ({
   editable = true,
   codeBlock,
   id,
+  characterLimit,
   onChangeTableOfContents,
   ...editorOptions
 }: TextEditorProps) => {
@@ -249,6 +257,11 @@ export const useTextEditor = ({
     [onChangeTableOfContents]
   );
 
+  const characterLimitExtension = useMemo(
+    () => getCharacterLimit(characterLimit),
+    [characterLimit]
+  );
+
   const dynamicExtensions = useMemo(
     () =>
       [
@@ -260,6 +273,7 @@ export const useTextEditor = ({
         imageExtension,
         codeBlockExtension,
         tableOfContentsExtension,
+        characterLimitExtension,
         // default extensions
         ...extensions,
       ] as AnyExtension[],
@@ -269,6 +283,7 @@ export const useTextEditor = ({
       imageExtension,
       codeBlockExtension,
       tableOfContentsExtension,
+      characterLimitExtension,
     ]
   );
 
@@ -302,7 +317,7 @@ export const useTextEditor = ({
     // if (editor.isDestroyed) return;
     if (!(value && editor.isEmpty)) return;
 
-    editor.commands.setContent(value);
+    editor.chain().setMeta(LOADED_CONTENT_META, true).setContent(value).run();
   }, [editor, value]);
 
   /**
@@ -320,7 +335,7 @@ export const useTextEditor = ({
   useEffect(() => {
     if (!editor) return;
     if (value && !editable && tab === 'preview') {
-      editor.commands.setContent(value);
+      editor.chain().setMeta(LOADED_CONTENT_META, true).setContent(value).run();
     }
   }, [editor, value, editable, tab]);
 

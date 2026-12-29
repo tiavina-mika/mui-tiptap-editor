@@ -15,6 +15,7 @@ import type { IEditorToolbar } from '@/types/toolbar';
 import type { Theme } from '@emotion/react';
 import type { SyntheticEvent } from 'react';
 
+import CharacterCounter from '@/components/CharacterCounter';
 import { type ToCItemType } from '@/components/tableOfContent/ToC';
 import TocBlock from '@/components/tableOfContent/TocBlock';
 import Toolbar from '@/components/Toolbar';
@@ -129,6 +130,8 @@ const TextEditor = ({
   disableTableOfContents = true,
   tableOfContentPosition = 'right',
   icons,
+  withCharacterCount = false,
+  characterLimit,
   ...editorOptions
 }: TextEditorProps) => {
   const [tab, setTab] = useState<'editor' | 'preview'>('editor');
@@ -153,6 +156,7 @@ const TextEditor = ({
     uploadFileOptions,
     id,
     uploadFileLabels: labels?.upload,
+    characterLimit,
     onChangeTableOfContents: disableTableOfContents ? undefined : handleToCItemClick,
     ...editorOptions,
   });
@@ -269,6 +273,9 @@ const TextEditor = ({
                   )}
                 </div>
               </div>
+              {editor && withCharacterCount && (
+                <CharacterCounter editor={editor} labels={labels?.characterCount} limit={characterLimit} />
+              )}
               {helperText && !error && (
                 <FormHelperText css={{ marginTop: 5 }}>
                   {helperText}

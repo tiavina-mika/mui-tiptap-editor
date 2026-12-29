@@ -28,6 +28,21 @@ export const SelectedToolbar: StoryObj<typeof TextEditor> = {
   },
 };
 
+export const TextStyles: StoryObj<typeof TextEditor> = {
+  args: {
+    placeholder: 'Start typing here...',
+    toolbar: [
+      'heading', 'fontFamily', 'fontSize', 'lineHeight', 'bold', 'color', 'backgroundColor', 'horizontalRule',
+    ],
+  },
+  argTypes: {
+    toolbar: {
+      control: { type: 'check' },
+      options: toolbarOptions,
+    },
+  },
+};
+
 export const ToolbarPosition: StoryObj<typeof TextEditor> = {
   args: {
     placeholder: 'Start typing here...',

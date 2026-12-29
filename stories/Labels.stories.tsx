@@ -1,7 +1,8 @@
 /* eslint-disable @cspell/spellchecker */
-import type { ILabels } from '../src/types';
+import type { IEditorToolbar, ILabels } from '../src/types';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { toolbarOptions } from './utils.storybook';
 import TextEditor from '../src/pages/TextEditor';
 
 const meta: Meta<typeof TextEditor> = {
@@ -42,6 +43,11 @@ const customLabels: ILabels = {
     mention: 'Mention',
     color: 'Couleur du texte',
     upload: 'Ajouter une image',
+    fontFamily: 'Police',
+    fontSize: 'Taille de police',
+    lineHeight: 'Interligne',
+    backgroundColor: 'Couleur de fond',
+    horizontalRule: 'Ligne horizontale',
   },
   headings: {
     normalText: 'Text normal',
@@ -100,11 +106,21 @@ const customLabels: ILabels = {
     label: 'Table des matières',
     noContentLabel: 'Aucun contenu disponible',
   },
+  textStyle: {
+    default: 'Par défaut',
+    noColor: 'Aucune couleur',
+  },
+  characterCount: {
+    characters: 'caractères',
+    words: 'mots',
+  },
 };
 
 export const Labels: StoryObj<typeof TextEditor> = {
   args: {
     placeholder: 'Start typing here...',
     labels: customLabels,
+    withCharacterCount: true,
+    toolbar: toolbarOptions as IEditorToolbar[],
   },
 };
