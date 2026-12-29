@@ -16,9 +16,10 @@ const ColorBar = ({ color }: Props) => (
       width: 14,
       height: BAR_HEIGHT,
       borderRadius: BAR_HEIGHT,
-      backgroundColor: color || 'currentColor',
       pointerEvents: 'none' as const,
     }}
+    // the color comes from the document: Emotion would let it add CSS rules, an inline style can not
+    style={{ backgroundColor: color || 'currentColor' }}
   />
 );
 

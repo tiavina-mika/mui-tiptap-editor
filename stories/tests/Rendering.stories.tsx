@@ -414,3 +414,21 @@ export const BubbleMenuFollowsTheRadiusOfTheTheme: Story = {
     await expect(document.querySelector('.bubble-menu')).toHaveStyle({ borderRadius: '10px' });
   },
 };
+
+// a color comes from the document, so it must never be able to add CSS rules to the page
+export const DoesNotTurnADocumentColorIntoCssRules: Story = {
+  args: {
+    value: '<p><span style="color: red}body{visibility:hidden">Hello</span></p>',
+    toolbar: ['color'],
+    withBubbleMenu: false,
+  },
+  play: async ({ canvasElement }: PlayContext) => {
+    const field = await findField(canvasElement);
+
+    await userEvent.tripleClick(field.querySelector('p')!);
+    await within(canvasElement).findByRole('button', { name: 'Text Color' });
+    await new Promise((resolve) => setTimeout(resolve, 300));
+
+    await expect(getComputedStyle(document.body).visibility).toBe('visible');
+  },
+};
