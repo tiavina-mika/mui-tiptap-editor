@@ -45,6 +45,8 @@ Also available: [Storybook](https://tiavina-mika.github.io/mui-tiptap-editor/)
 - **HTML in, HTML out**: easy to store, easy to display
 - **Extensible and typed**: accepts the options of Tiptap's `useEditor`, TypeScript types included
 
+<img alt="Demo of the editor: writing an article with headings, a mention, highlighted text, a task list and a table, then opening the preview" src="https://raw.githubusercontent.com/tiavina-mika/mui-tiptap-editor/main/screenshots/editor-demo.gif" width="900">
+
 ## Installation
 
 ```shell
