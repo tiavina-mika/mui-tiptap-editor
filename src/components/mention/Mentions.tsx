@@ -11,11 +11,13 @@ import type { ITextEditorOption } from '../../types';
 import type { Theme } from '@mui/material';
 import type { SuggestionProps } from '@tiptap/suggestion';
 
+import { getPalette } from '../../utils/app.utils';
+
 const classes = {
   list: (theme: Theme) => ({
     width: '100%',
     maxWidth: 360,
-    backgroundColor: theme.palette.background.paper,
+    backgroundColor: getPalette(theme).background.paper,
     position: 'relative' as const,
     overflow: 'auto',
     maxHeight: 300,
@@ -23,13 +25,13 @@ const classes = {
   }),
   item: (theme: Theme) => ({
     '& .MuiTypography-root': {
-      color: theme.palette.grey[800],
+      color: getPalette(theme).text.primary,
     },
   }),
 };
 
 type Props = {
-  command: (value: { id: ITextEditorOption }) => void;
+  command: (value: { id: string; label: string }) => void;
 } & SuggestionProps<ITextEditorOption>; // items should be an select option
 const Mentions = forwardRef<any, Props>(({ items, command }, ref) => {
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -38,8 +40,7 @@ const Mentions = forwardRef<any, Props>(({ items, command }, ref) => {
     const item = items[index];
 
     if (item) {
-      // this id is accessible via node.attrs.id.label (id = option) in Mention config
-      command({ id: item });
+      command({ id: item.value, label: item.label });
     }
   };
 

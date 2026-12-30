@@ -40,6 +40,10 @@ temp
 
 *storybook.log
 storybook-static
-docs/
+# only the user documentation is public
+docs/*
+!docs/CUSTOMIZATION.md
+!docs/PROPS.md
+!docs/RECIPES.md
 CLAUDE.local.md
 .claude/
