@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.4.2](https://github.com/tiavina-mika/mui-tiptap-editor/compare/v5.4.1...v5.4.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* keep the id of mentions, improve dark mode and rewrite the README ([#128](https://github.com/tiavina-mika/mui-tiptap-editor/issues/128)) ([c2cd03d](https://github.com/tiavina-mika/mui-tiptap-editor/commit/c2cd03d7b90ddff82d851b606d4d1ce84bb86ed2))
+
 ## [5.4.1](https://github.com/tiavina-mika/mui-tiptap-editor/compare/v5.4.0...v5.4.1) (2026-12-29)
 
 
