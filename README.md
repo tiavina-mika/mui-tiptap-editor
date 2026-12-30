@@ -1,431 +1,483 @@
 # mui-tiptap-editor
 
-<p align="left">
-A customizable and easy to use <a href="https://tiptap.dev/">Tiptap</a> styled WYSIWYG rich text editor styled with <a  href="https://mui.com/material-ui/getting-started/overview/">Material UI</a>.
-</p>
-
-<!-- [START BADGES] -->
-<!-- Please keep comment here to allow auto update -->
-[![NPM Version](https://img.shields.io/npm/v/mui-tiptap-editor?style=flat-square)](https://www.npmjs.com/package/mui-tiptap-editor)
-[![Language](https://img.shields.io/badge/language-TypeScript-blue.svg?style=flat-square)](https://www.typescriptlang.org)
-[![Build](https://github.com/tiavina-mika/mui-tiptap-editor/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/tiavina-mika/mui-tiptap-editor/actions)
-[![Downloads](https://img.shields.io/npm/dm/mui-tiptap-editor?style=flat-square)](https://www.npmjs.com/package/mui-tiptap-editor)
-[![Contributors](https://img.shields.io/github/contributors/tiavina-mika/mui-tiptap-editor?style=flat-square)](https://github.com/tiavina-mika/mui-tiptap-editor/graphs/contributors)
-[![Storybook](https://img.shields.io/badge/Storybook-View%20Components-orange?style=flat-square&logo=storybook)](https://tiavina-mika.github.io/mui-tiptap-editor)
-<!-- [END BADGES] -->
-## Table of Contents
-
 <details>
+<summary>Table of contents</summary>
 
-- [mui-tiptap-editor](#mui-tiptap-editor)
-  - [Table of Contents](#table-of-contents)
-  - [Demo](#demo)
+- [Features](#features)
+- [Installation](#installation)
   - [Compatibility](#compatibility)
-  - [Installation](#installation)
-  - [Get started](#get-started)
-    - [Simple usage](#simple-usage)
-    - [Using mentions](#using-mentions)
-    - [Image upload](#image-upload)
-    - [Read only](#read-only)
-  - [Customization](#customization)
-    - [Toolbar](#toolbar)
-    - [Character count](#character-count)
-    - [Override labels](#override-labels)
-    - [Override icons](#override-icons)
-    - [Styles](#styles)
-      - [Root styles](#root-styles)
-      - [Individual element styles](#individual-element-styles)
-  - [Props](#props)
-    - [`ImageUploadOptions`](#imageuploadoptions)
-    - [`ToolbarIcons`](#toolbaricons)
-  - [New features](#new-features)
-  - [Contributing](#contributing)
-  - [License](#license)
+- [Quick start](#quick-start)
+- [Recipes](#recipes)
+  - [Reset or replace the content](#reset-or-replace-the-content)
+  - [React Hook Form](#react-hook-form)
+  - [Image upload](#image-upload)
+  - [Mentions](#mentions)
+  - [Display saved content](#display-saved-content)
+  - [Character limit](#character-limit)
+  - [Next.js and server rendering](#nextjs-and-server-rendering)
+- [Customization](#customization)
+  - [Toolbar](#toolbar)
+  - [Theme and dark mode](#theme-and-dark-mode)
+  - [Styles](#styles)
+  - [Labels and translations](#labels-and-translations)
+  - [Icons](#icons)
+- [Props](#props)
+  - [Content](#content)
+  - [Toolbar and menus](#toolbar-and-menus)
+  - [Layout and appearance](#layout-and-appearance)
+  - [Mentions and upload](#mentions-and-upload)
+  - [Tiptap options](#tiptap-options)
+  - [TextEditorReadOnly](#texteditorreadonly)
+- [Changelog](#changelog)
+- [Contributing](#contributing)
+- [License](#license)
 
 </details>
 
-## Demo
+**A ready-to-use rich text editor for React: the power of [Tiptap](https://tiptap.dev/), the look of your [Material UI](https://mui.com/material-ui/) theme, in a single component.**
 
-- **[CodeSandbox demo](https://codesandbox.io/s/github/tiavina-mika/mui-tiptap-editor-demo)**
-- **[Live demo](https://mui-tiptap-editor.netlify.app/)**
-- **[Demo video](https://www.youtube.com/watch?v=Hi1jrH64TKs)**
-- **[Storybook](https://tiavina-mika.github.io/mui-tiptap-editor/)**
+<!-- [START BADGES] -->
+<!-- Please keep comment here to allow auto update -->
+[![npm version](https://img.shields.io/npm/v/mui-tiptap-editor?style=flat-square)](https://www.npmjs.com/package/mui-tiptap-editor)
+[![npm downloads](https://img.shields.io/npm/dm/mui-tiptap-editor?style=flat-square)](https://www.npmjs.com/package/mui-tiptap-editor)
+[![Build status](https://github.com/tiavina-mika/mui-tiptap-editor/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/tiavina-mika/mui-tiptap-editor/actions/workflows/ci-cd.yml)
+[![License: MIT](https://img.shields.io/npm/l/mui-tiptap-editor?style=flat-square)](https://github.com/tiavina-mika/mui-tiptap-editor/blob/main/LICENSE)
+<!-- [END BADGES] -->
 
+**[Try the live demo →](https://mui-tiptap-editor.netlify.app/)**
 
-<!-- <img alt="Screenshot" src="https://github.com/tiavina-mika/mui-tiptap-editor/blob/main/screenshots/screenshot.png" /> -->
-![Demo Video](https://github.com/tiavina-mika/mui-tiptap-editor/blob/main/screenshots/mui-tiptap-editor.gif)
+Also available: [Storybook](https://tiavina-mika.github.io/mui-tiptap-editor/) · [CodeSandbox](https://codesandbox.io/s/github/tiavina-mika/mui-tiptap-editor-demo) · [Video](https://www.youtube.com/watch?v=Hi1jrH64TKs)
 
-## Compatibility
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tiavina-mika/mui-tiptap-editor/main/screenshots/editor-dark.png">
+  <img alt="An article in the editor, with its formatting toolbar, Editor and Preview tabs, a task list, a table and a table of contents" src="https://raw.githubusercontent.com/tiavina-mika/mui-tiptap-editor/main/screenshots/editor-light.png" width="900">
+</picture>
 
-| Dependency | Supported versions |
-|---|---|
-| React | `^16.8.0`, `^17.0.2`, `^18.2.0`, `^19.2.0` |
-| MUI (`@mui/material`) | `^9.3.1` |
-| Node.js | `>=18` |
+## Features
 
-This package is **ESM-only** (`import`) — it does not ship a CommonJS (`require`) build.
+- **Complete formatting**: headings, lists, task lists, tables, quotes, code blocks, colors, fonts, alignment
+- **Images**: upload, paste or drop, with alt text and caption, stored on your server or inline as base64
+- **Mentions**: suggest people as the user types `@`
+- **YouTube videos** and links
+- **Editor and Preview tabs**, bubble menu, floating menu and table of contents
+- **Character and word count**, with an optional limit
+- **Your theme**: colors and border radius come from your MUI theme
+- **Translatable**: every label can be replaced
+- **HTML in, HTML out**: easy to store, easy to display
+- **Extensible**: accepts the options of Tiptap's `useEditor`
+- **Written in TypeScript**, types included
 
 ## Installation
 
 ```shell
-
-npm install mui-tiptap-editor
-
+npm install mui-tiptap-editor @mui/material @emotion/react @emotion/styled
 ```
+
 or
-```shell
-
-yarn add mui-tiptap-editor
-
-```
-Please note that [`@mui/material`](https://mui.com/material-ui/getting-started/installation/) (and their `@emotion/` peers) are peer dependencies, meaning you should ensure they are installed before installing `mui-tiptap-editor`.
 
 ```shell
-npm install @mui/material @emotion/react @emotion/styled
-```
-or
-```shell
-yarn add @mui/material @emotion/react @emotion/styled
+yarn add mui-tiptap-editor @mui/material @emotion/react @emotion/styled
 ```
 
-## Get started
+Already using Material UI? Then `mui-tiptap-editor` is the only package to add.
 
-### Simple usage
+### Compatibility
+
+| Dependency | Supported versions |
+|---|---|
+| React | 17, 18, 19 |
+| `@mui/material` | `^9.3.1` |
+| Node.js | `>=18` |
+
+The package is **ESM-only**: use `import`, not `require`.
+
+## Quick start
 
 ```tsx
-import { TextEditor, TextEditorReadOnly } from 'mui-tiptap-editor';
-import { useState } from "react";
+import { useState } from 'react';
+import { TextEditor } from 'mui-tiptap-editor';
 
-function App() {
-  const [value, setValue] = useState<string>("");
+const App = () => {
+  const [value, setValue] = useState('<p>Hello <strong>world</strong>!</p>');
 
-  const handleChange = (newValue: string) => setValue(newValue);
+  return <TextEditor label="Content" value={value} onChange={setValue} />;
+};
 
-  return (
-    <div>
-      <TextEditor value={value} onChange={handleChange} />
-      {value && <TextEditorReadOnly value={value} />}
-    </div>
-  );
-}
+export default App;
 ```
 
-### Using mentions
+`value` and `onChange` both use an HTML string. No stylesheet to import.
+
+## Recipes
+
+### Reset or replace the content
+
+Once the editor contains text, it ignores later changes of `value`. Content which arrives late, for example
+from an API, is displayed as long as the editor is still empty.
+
+To clear the editor or load another document, change its `key`:
 
 ```tsx
-import { TextEditor, ITextEditorOption } from 'mui-tiptap-editor';
+import { useState } from 'react';
+import { TextEditor } from 'mui-tiptap-editor';
 
-// Should be fetched from an API or a database
-const mentions: ITextEditorOption[] = [
-  { label: "Fyodor Dostoievsky", value: "id1" },
-  { label: "J.R.R. Tolkien", value: "id2" },
-  { label: "H.P. Lovecraft", value: "id3" },
-];
+const CommentForm = () => {
+  const [value, setValue] = useState('');
+  const [editorKey, setEditorKey] = useState(0);
 
-const currentUser: ITextEditorOption = mentions[0];
+  const handleReset = () => {
+    setValue('');
+    setEditorKey((key) => key + 1);
+  };
 
-function App() {
   return (
-    <TextEditor mentions={mentions} user={currentUser} userPathname="/profile" />
+    <>
+      <TextEditor key={editorKey} value={value} onChange={setValue} />
+      <button type="button" onClick={handleReset}>Reset</button>
+    </>
   );
-}
+};
 ```
+
+### React Hook Form
+
+```tsx
+import { Controller, useForm } from 'react-hook-form';
+import { TextEditor } from 'mui-tiptap-editor';
+
+type ArticleInput = { content: string };
+
+const isEmptyHtml = (html: string) => !html || html === '<p></p>';
+
+const ArticleForm = () => {
+  const { control, handleSubmit } = useForm<ArticleInput>({ defaultValues: { content: '' } });
+
+  return (
+    <form onSubmit={handleSubmit((values) => console.log(values.content))}>
+      <Controller
+        control={control}
+        name="content"
+        rules={{ validate: (html) => !isEmptyHtml(html) || 'Content is required' }}
+        render={({ field, fieldState }) => (
+          <TextEditor
+            label="Content"
+            value={field.value}
+            onChange={field.onChange}
+            error={fieldState.error?.message}
+          />
+        )}
+      />
+      <button type="submit">Save</button>
+    </form>
+  );
+};
+```
+
+An emptied editor returns `<p></p>`, not an empty string, hence `isEmptyHtml`. After a form `reset()`, also
+change the `key` of the editor, as [shown above](#reset-or-replace-the-content).
 
 ### Image upload
 
-<ul>
-  <li>The image can be uploaded to the server via an API call or inserted directly into the content as a base64 string.</li>
-  <li>The image can be uploaded using the upload button, or pasted or dropped.</li>
-  <li>Add or modify the alt text and the caption (title) of the image.</li>
-  <li>Delete the selected image using the `Delete` key on the keyboard.</li>
-</ul>
-
+Images can be added with the toolbar button, pasted or dropped. Without `uploadFile`, they are stored in the
+HTML as base64. To send them to your server, return the URL of the image, or an object with its attributes:
 
 ```tsx
-import { TextEditor, type UploadResponse } from 'mui-tiptap-editor';
-// Example: Uploading an image via an API call using fetch
-// The returned value must be either the image URL (string) or an object with image attributes (src, alt, id, title, etc.)
+import { TextEditor, type TextEditorProps, type UploadResponse } from 'mui-tiptap-editor';
+
 const uploadFile = async (file: File): Promise<UploadResponse> => {
   const formData = new FormData();
-  formData.append("file", file);
-  const response = await fetch("https://api.escuelajs.co/api/v1/files/upload", {
-    method: "POST",
-    body: formData,
-  });
-  const data = await response.json();
-  // or return data.location
-  return { id: data.filename, src: data.location, width: 200, height: 200 };
+  formData.append('file', file);
+
+  const response = await fetch('https://api.example.com/files', { method: 'POST', body: formData });
+  if (!response.ok) throw new Error('Upload failed');
+
+  const { url } = await response.json();
+  return { src: url, alt: file.name };
 };
 
-function App() {
-  return (
-    <TextEditor
-      uploadFileOptions={{
-        uploadFile, // If not provided, the image will be stored as a base64 string
-        maxSize: 5,  // Default is 10MB
-        maxFilesNumber: 2,  // Default is 5
-        allowedMimeTypes: ['image/jpeg', 'image/png', 'image/svg+xml'], // All image types allowed if not specified
-        imageMaxWidth: 400, // Default to 1920
-        imageMaxHeight: 400, // Default to 1080
-      }}
-    />
-  );
-}
+// declared outside of the component, so that it is not created again on every render
+const uploadFileOptions: TextEditorProps['uploadFileOptions'] = {
+  uploadFile,
+  maxSize: 5, // MB
+  maxFilesNumber: 2,
+  allowedMimeTypes: ['image/jpeg', 'image/png'],
+};
+
+const App = () => <TextEditor uploadFileOptions={uploadFileOptions} />;
 ```
 
-See more examples of  `TextEditor` usage [here](https://github.com/tiavina-mika/mui-tiptap-editor/tree/main/demos).
+- The returned URL must start with `https://`.
+- The selected image can be removed with the <kbd>Delete</kbd> key.
+- These checks run in the browser: validate the files on your server too.
 
-### Read only
+See [all the upload options](#mentions-and-upload).
 
-1. **Using the built-in read-only editor:**
+### Mentions
+
+```tsx
+import { TextEditor, type ITextEditorOption } from 'mui-tiptap-editor';
+
+// usually fetched from an API
+const mentions: ITextEditorOption[] = [
+  { label: 'Fyodor Dostoievsky', value: 'id1' },
+  { label: 'J.R.R. Tolkien', value: 'id2' },
+  { label: 'H.P. Lovecraft', value: 'id3' },
+];
+
+const App = () => <TextEditor mentions={mentions} userPathname="/profile" />;
+```
+
+Type `@` to open the suggestions. A mention is saved as a link to `userPathname/value`, here `/profile/id1`.
+
+### Display saved content
+
 ```tsx
 import { TextEditorReadOnly } from 'mui-tiptap-editor';
 
-<TextEditorReadOnly value="<h1>Hello world!</h1>" />
+const Article = () => <TextEditorReadOnly value="<h1>Hello world!</h1>" />;
 ```
 
-2. **Displaying content without using the editor:**
-   If you only need to render HTML content (e.g., to display it on a website), you can use the [`tiptap-parser`](https://www.npmjs.com/package/tiptap-parser) package.
+To display the content without loading the editor, for example on a public website, use
+[`tiptap-parser`](https://www.npmjs.com/package/tiptap-parser):
 
 ```tsx
-<TiptapParser content="<h1>Hello world</h1>" />
+import TiptapParser from 'tiptap-parser';
+
+const Article = () => <TiptapParser content="<h1>Hello world!</h1>" />;
 ```
+
+> [!WARNING]
+> Users can send any HTML to your API, not only what the editor produces. Sanitize it, for example with
+> [DOMPurify](https://github.com/cure53/DOMPurify), before rendering it with `dangerouslySetInnerHTML`.
+
+### Character limit
+
+```tsx
+<TextEditor withCharacterCount characterLimit={500} />
+```
+
+The limit applies to what the user types or pastes. A longer `value` is displayed entirely, never truncated.
+
+### Next.js and server rendering
+
+The components are marked with `'use client'`, so they can be imported from a Server Component. The content
+itself is only rendered in the browser: it is absent from the HTML sent by the server, including with
+`TextEditorReadOnly`. Keep this in mind for pages which depend on SEO.
 
 ## Customization
 
 ### Toolbar
-<p>Display only specific menus as needed:</p>
+
+Choose the buttons to display:
 
 ```tsx
-  <TextEditor toolbar={['bold', 'italic', 'underline']} />
+<TextEditor toolbar={['bold', 'italic', 'underline', 'link']} />
 ```
 
-The `fontFamily`, `fontSize`, `lineHeight`, `backgroundColor`, `horizontalRule`, `highlight` and `taskList` menus are not displayed by default, add them explicitly:
+| Displayed | Names |
+|---|---|
+| By default | `heading`, `bold`, `italic`, `strike`, `underline`, `link`, `image`, `code`, `codeBlock`, `orderedList`, `bulletList`, `align`, `blockquote`, `table`, `history`, `youtube`, `color`, `mention` |
+| On request | `fontFamily`, `fontSize`, `lineHeight`, `backgroundColor`, `horizontalRule`, `highlight`, `taskList` |
+
+Some shortcuts work even when their button is hidden: type `==text==` to highlight, or `[ ]` followed by a
+space to start a task list.
+
+### Theme and dark mode
+
+The editor reads the closest MUI `ThemeProvider`. The text inherits the color of the page, and the links use
+the default color of the browser: add `CssBaseline` with `enableColorScheme` to keep both readable in dark mode.
 
 ```tsx
-  <TextEditor toolbar={['fontFamily', 'fontSize', 'lineHeight', 'bold', 'color', 'backgroundColor', 'horizontalRule', 'highlight', 'taskList']} />
-```
+import { createTheme, CssBaseline, ThemeProvider } from '@mui/material';
+import { TextEditor } from 'mui-tiptap-editor';
 
-Their keyboard shortcuts work even when the buttons are hidden: type `==text==` to highlight, or `[ ]` followed by a space to start a task list.
+const theme = createTheme({ palette: { mode: 'dark' } });
 
-### Character count
-
-```tsx
-  <TextEditor withCharacterCount characterLimit={500} />
-```
-
-The limit applies to what the user types or pastes. A `value` which is already longer is displayed entirely, never truncated.
-
-### Override labels
-```tsx
-import { TextEditor, type ILabels } from 'mui-tiptap-editor';
-
-const labels: ILabels = {
-  editor: {
-    editor: "Editeur",
-    preview: "Aperçu"
-  },
-  toolbar: {
-    bold: "Gras",
-    upload: "Ajouter une image",
-    // ...
-  },
-  headings: {
-    h1: "En-tête 1",
-    // ...
-  },
-  table: {
-    table: "Tableau",
-    deleteColumn: "Supprimer la colonne",
-    // ....
-  },
-  link: {
-    link: "Lien",
-    // ...
-  },
-  youtube: {
-    link: "Lien",
-    insert: "Insérer la vidéo Youtube",
-    // ...
-  },
-  upload: {
-    fileTooLarge: "Fichier trop volumineux",
-    // ...
-  }
-};
-function App() {
-  return <TextEditor labels={labels} />;
-}
-```
-
-### Override icons
-```tsx
-import { TextEditor, type ToolbarIcons } from 'mui-tiptap-editor';
-
-const icons: ToolbarIcons = {
-  bold: { src: "https://img.icons8.com/ios-filled/50/000000/bold.png", size: 20 },
-  italic: { src: "https://img.icons8.com/ios-filled/50/000000/italic.png", size: 16 },
-  underline: { src: "https://img.icons8.com/ios-filled/50/000000/underline.png" },
-  youtube: { src: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACX...', size: 15 },
-  // ...
-};
-
-function App() {
-  return <TextEditor icons={icons} />;
-}
+const App = () => (
+  <ThemeProvider theme={theme}>
+    <CssBaseline enableColorScheme />
+    <TextEditor />
+  </ThemeProvider>
+);
 ```
 
 ### Styles
-#### Root styles
+
+Each part of the editor accepts a class name, which works with plain CSS, CSS modules or Tailwind CSS:
 
 ```tsx
-import './index.css';
-
 <TextEditor
-  value="<p>Hello world!</p>"
-  rootClassName="root"
+  label="Content"
+  rootClassName="editor"
+  labelClassName="text-sm"
+  tabClassName="bg-black"
+  inputClassName="border border-gray-200"
+  toolbarClassName="bg-gray-500"
 />
 ```
 
+Use `rootClassName` to reach the elements inside:
+
 ```css
-/* ./index.css */
-.root {
-  background-color: #fff;
-}
-.root  .MuiTab-root.Mui-selected {
+.editor .MuiTab-root.Mui-selected {
   background-color: yellow;
 }
 ```
 
-#### Individual element styles
+### Labels and translations
+
+Give only the labels to replace, the others stay in English:
 
 ```tsx
-<TextEditor
-  value="<p>Hello world!</p>"
-  label="Content"
-  tabClassName="bg-black"
-  labelClassName="text-sm"
-  inputClassName="border border-gray-200"
-  toolbarClassName="bg-gray-500"
-/>
-}
+import { TextEditor, type ILabels } from 'mui-tiptap-editor';
+
+const labels: ILabels = {
+  editor: { editor: 'Editeur', preview: 'Aperçu' },
+  toolbar: { bold: 'Gras', upload: 'Ajouter une image' },
+  headings: { h1: 'En-tête 1' },
+  table: { table: 'Tableau', deleteColumn: 'Supprimer la colonne' },
+  link: { link: 'Lien' },
+  youtube: { link: 'Lien', insert: 'Insérer la vidéo Youtube' },
+  upload: { fileTooLarge: 'Fichier trop volumineux' },
+};
+
+const App = () => <TextEditor labels={labels} />;
 ```
+
+The groups `tableOfContent`, `textStyle` and `characterCount` are also available. See
+[the full list of labels](https://github.com/tiavina-mika/mui-tiptap-editor/blob/main/src/types/labels.d.ts).
+
+### Icons
+
+```tsx
+import { TextEditor, type ToolbarIcons } from 'mui-tiptap-editor';
+
+const icons: ToolbarIcons = {
+  bold: { src: 'https://img.icons8.com/ios-filled/50/000000/bold.png', size: 20 },
+  italic: { src: 'https://img.icons8.com/ios-filled/50/000000/italic.png' }, // 18px by default
+};
+
+const App = () => <TextEditor icons={icons} />;
+```
+
+Most keys are the names used in `toolbar`, with these exceptions:
+
+| `toolbar` name | `icons` keys |
+|---|---|
+| `image` | `upload` |
+| `code` | `inlineCode` |
+| `align` | `alignLeft`, `alignCenter`, `alignRight`, `alignJustify` |
+| `history` | `undo`, `redo` |
+| `heading`, `fontFamily`, `fontSize` | none, these are text menus |
 
 ## Props
 
-|props |type                          | Default value                         | Description |
-|----------------|-------------------------------|-----------------------------|-----------------------------|
-|toolbar|`string[]`| heading, bold, italic, strike, link, underline, image, code, orderedList, bulletList, align, codeBlock, blockquote, table, history, youtube, color, mention| The list of toolbar buttons to display.
-|placeholder|`string`|empty|Placeholder text.
-|label|`string`|empty|Label for the input.
-|error|`string`|empty| Error message to display
-|helperText|`string`|empty| Helper text to display
-|withFloatingMenu|`boolean`|false| Show or hide the [floating menu](https://tiptap.dev/docs/editor/api/extensions/floating-menu)
-|withBubbleMenu|`boolean`|true| Show or hide the [bubble menu](https://tiptap.dev/docs/editor/api/extensions/bubble-menu)
-|inputClassName|`string`|empty| Override input styles
-|toolbarClassName|`string`|empty|  Override the toolbar menu styles
-|tabsClassName|`string`|empty| Override the tabs (`preview`, `editor`) styles
-|tabClassName|`string`|empty| Override a single tab’s style
-|errorClassName|`string`|empty| Override the error message styles
-|rootClassName|`string`|empty| Override the main container styles
-|labelClassName|`string`|empty| Override the label styles
-|tableOfContentsClassName|`string`|empty| Override the table of contents styles
-|bubbleMenuToolbar|`string[]`|`['bold', 'italic', 'underline', 'link']`| Similar to `toolbar` props
-|floatingMenuToolbar|`string[]`|`['bold', 'italic', 'underline', 'link']`| Similar to `toolbar` props
-|mentions|`ITextEditorOption[]`|undefined| List of mentionable users.
-|user|`ITextEditorOption`|undefined| Current user
-|value|`string`|empty| Value of the input
-|onChange|`(value: string) => void`|-| Function to call when the input change
-|userPathname|`string`|/user| Path for mentioned user links. (eg: /user/user_id)
-|labels|`ILabels`|null| Override text labels (useful for i18n).
-|disableTabs|`boolean`|false| If true, the Editor/Preview tabs are hidden.
-|toolbarPosition|`top or bottom`|bottom| Position of the toolbar
-|id|`string`|empty| Used if using multiple editors on the same page, to identify uniquely each editor
-|uploadFileOptions|`ImageUploadOptions`|null| Override image upload default options like max size, max file number, ...
-|disableTableOfContents|`boolean`|true| If true, the table of contents is hidden. Set it to `false` to display it.
-|tableOfContentPosition|`top, left or right`|right| Position of the table of contents (Only if `disableTableOfContents` is false).
-|icons|`ToolbarIcons`|empty| Override default toolbar icons.
-|withCharacterCount|`boolean`|false| Show the number of characters and words below the editor.
-|characterLimit|`number`|undefined| Maximum number of characters the user can type or paste. Read once, when the editor is created.
-|...all tiptap features|[EditorOptions](https://github.com/ueberdosis/tiptap/blob/e73073c02069393d858ca7d8c44b56a651417080/packages/core/src/types.ts#L52)|empty| Can access to all tiptap `useEditor` props|
+All the props of `TextEditor` are optional.
 
-See [`here`](https://github.com/tiavina-mika/mui-tiptap-editor/blob/main/src/types/text-editor.d.ts) how to use all the `TextEditor` props.
+### Content
 
-<br />
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `string` | - | HTML content. See [how to replace it](#reset-or-replace-the-content). |
+| `onChange` | `(value: string) => void` | - | Called with the HTML on every change. |
+| `label` | `ReactNode` | - | Label displayed above the editor. |
+| `placeholder` | `string` | - | Text displayed when the editor is empty. |
+| `helperText` | `ReactNode` | - | Help displayed below the editor, hidden when there is an `error`. |
+| `error` | `string` | - | Error message displayed below the editor. |
+| `id` | `string` | - | Unique identifier, needed when a page contains several editors. |
+| `withCharacterCount` | `boolean` | `false` | Display the number of characters and words. |
+| `characterLimit` | `number` | - | Maximum number of characters to type or paste. Read once, when the editor is created. |
 
-### `ImageUploadOptions`
-|props |type                          | Default value                         | Description |
-|----------------|-------------------------------|-----------------------------|-----------------------------|
-|uploadFile|`function`|undefined|Function to upload and store images on your server.
-|maxSize|`number`|10|Maximum image size in MB.
-|maxFilesNumber|`number`|5|Maximum number of images uploaded at once. 
-|allowedMimeTypes|`string[]`|null|Allowed MIME types (default: all).
-|imageMaxWidth|`number`|1920|Maximum image width.
-|imageMaxHeight|`number`|1080|Maximum image height.
-|maxMediaLegendLength|`number`|100|Maximum length for image captions. 
+### Toolbar and menus
 
-<br />
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `toolbar` | `IEditorToolbar[]` | [see above](#toolbar) | Buttons of the toolbar. |
+| `toolbarPosition` | `'top' \| 'bottom'` | `'bottom'` | Position of the toolbar. |
+| `withBubbleMenu` | `boolean` | `true` | Display a [menu on the selected text](https://tiptap.dev/docs/editor/extensions/functionality/bubble-menu). |
+| `bubbleMenuToolbar` | `IEditorToolbar[]` | `['heading', 'bold', 'italic', 'underline', 'link', 'bulletList']` | Buttons of the bubble menu. |
+| `withFloatingMenu` | `boolean` | `false` | Display a [menu on empty lines](https://tiptap.dev/docs/editor/extensions/functionality/floatingmenu). |
+| `floatingMenuToolbar` | `IEditorToolbar[]` | same as `bubbleMenuToolbar` | Buttons of the floating menu. |
+| `icons` | `ToolbarIcons` | - | [Custom icons](#icons), as `{ src: string; size?: number }`. |
+| `labels` | `ILabels` | English | [Custom labels](#labels-and-translations). |
 
-### `ToolbarIcons`
-|props |type                          | Description |
-|----------------|-------------------------------|-----------------------------|
-|[key: string]|`{ src: string; size?: number; }`| Object defining custom icons for toolbar buttons. The `key` should match the toolbar button name (e.g., 'bold', 'italic', 'link', etc.). The `src` is the URL of the icon image, and `size` is the desired size of the icon in pixels (18 by default).|
-<br />
+### Layout and appearance
 
-## New features
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `disableTabs` | `boolean` | `false` | Hide the Editor and Preview tabs. |
+| `disableTableOfContents` | `boolean` | `true` | Set it to `false` to display the table of contents. |
+| `tableOfContentPosition` | `'top' \| 'left' \| 'right'` | `'right'` | Position of the table of contents. |
 
-<table>
-  <tr>
-    <td>Versions</td>
-    <td>Features</td>
-  </tr>
-  <tr>
-    <th><a href="https://github.com/tiavina-mika/mui-tiptap-editor/pull/116">v3.0.0</a></th>
-    <td>
-      <ul>
-        <li>Major upgrade: Tiptap v3.29 and MUI v9 (breaking changes).</li>
-      </ul>
-  </tr>
-  <tr>
-    <th><a href="https://github.com/tiavina-mika/mui-tiptap-editor/commit/57f1ada9b3c02015d587e273aeda025972062dfc">v2.0.0</a></th>
-    <td>
-      <ul>
-        <li>Can use custom icons for toolbar buttons.</li>
-        <li>Reduce bundle size.</li>
-      </ul>
-  </tr>
-  <tr>
-    <th><a href="https://github.com/tiavina-mika/mui-tiptap-editor/pull/103">v0.12.0</a></th>
-    <td>
-      <ul>
-        <li>Added Table of Content.</li>
-        <li>Upgrade to MUI 7</li>
-      </ul>
-    </td>
-  <tr>
-  <tr>
-    <th><a href="https://github.com/tiavina-mika/mui-tiptap-editor/pull/93">v0.11.0</a></th>
-    <td>
-      <ul>
-        <li>Added inline code and code block.</li>
-      </ul>
-    </td>
-  <tr>
-  <tr>
-    <th><a href="https://github.com/tiavina-mika/mui-tiptap-editor/pull/91">v0.10.0</a></th>
-    <td>
-      <ul>
-        <li>Toolbar can now be positioned at the top or bottom.</li>
-      </ul>
-    </td>
-</table>
+<details>
+<summary>Class names</summary>
 
-<br />
+| Prop | Applied to |
+|---|---|
+| `rootClassName` | Main container |
+| `labelClassName` | Label |
+| `tabsClassName` | Group of tabs |
+| `tabClassName` | Each tab |
+| `inputClassName` | Field, including its border |
+| `toolbarClassName` | Toolbar |
+| `errorClassName` | Error message |
+| `tableOfContentsClassName` | Table of contents |
+
+</details>
+
+### Mentions and upload
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `mentions` | `ITextEditorOption[]` | - | People who can be mentioned, as `{ label, value }`. |
+| `userPathname` | `string` | `'/users'` | Start of the link of a mention. |
+| `user` | `ITextEditorOption` | - | Current user. |
+| `uploadFileOptions` | `ImageUploadOptions` | - | Upload options, listed below. |
+
+<details>
+<summary>Upload options</summary>
+
+| Option | Type | Default | Description |
+|---|---|---|---|
+| `uploadFile` | `(file: File) => Promise<UploadResponse>` | - | Send the image to your server. Without it, images are stored as base64. |
+| `maxSize` | `number` | `10` | Maximum size of an image, in MB. |
+| `maxFilesNumber` | `number` | `5` | Maximum number of images pasted or dropped at once. |
+| `allowedMimeTypes` | `string[] \| null` | all images | Accepted MIME types. |
+| `imageMaxWidth` | `number` | `1920` | Maximum width in pixels, see below. |
+| `imageMaxHeight` | `number` | `1080` | Maximum height in pixels, see below. |
+| `maxMediaLegendLength` | `number` | `100` | Maximum length of a caption. |
+
+An image is refused, not resized, when its area is larger than `imageMaxWidth` × `imageMaxHeight`.
+
+</details>
+
+### Tiptap options
+
+`TextEditor` also accepts the options of Tiptap's
+[`useEditor`](https://tiptap.dev/docs/editor/api/editor#settings), such as `editable`, `autofocus`, `onCreate`
+or `onBlur`. Two of them replace the built-in behavior instead of extending it:
+
+- `extensions` replaces all the built-in extensions
+- `onUpdate` replaces `onChange`, which is then no longer called
+
+### TextEditorReadOnly
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `string` | - | HTML content to display. |
+| `className` | `string` | - | Class name of the container. |
+
+## Changelog
+
+See the [changelog](https://github.com/tiavina-mika/mui-tiptap-editor/blob/main/CHANGELOG.md) for the changes
+of every version.
 
 ## Contributing
 
-Read the contribution guide [here](https://github.com/tiavina-mika/mui-tiptap-editor/blob/main/CONTRIBUTING.md).
+Contributions are welcome. Read the
+[contribution guide](https://github.com/tiavina-mika/mui-tiptap-editor/blob/main/CONTRIBUTING.md), or
+[report a bug or suggest a feature](https://github.com/tiavina-mika/mui-tiptap-editor/issues/new/choose).
 
 ## License
 
-[MIT](./LICENSE) © [Tiavina Michael Ralainirina](https://github.com/tiavina-mika)
+[MIT](https://github.com/tiavina-mika/mui-tiptap-editor/blob/main/LICENSE) © [Tiavina Michael Ralainirina](https://github.com/tiavina-mika)
