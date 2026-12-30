@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.4.4](https://github.com/tiavina-mika/mui-tiptap-editor/compare/v5.4.3...v5.4.4) (2026-12-30)
+
+
+### Bug Fixes
+
+* publish to npm with trusted publishing ([#130](https://github.com/tiavina-mika/mui-tiptap-editor/issues/130)) ([6e013bf](https://github.com/tiavina-mika/mui-tiptap-editor/commit/6e013bfc0da9b1d2a45479945b83f0f6cba48dcf))
+
 ## [5.4.3](https://github.com/tiavina-mika/mui-tiptap-editor/compare/v5.4.2...v5.4.3) (2026-12-30)
 
 
