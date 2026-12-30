@@ -47,7 +47,7 @@ const classes = {
   }),
   label: (theme: Theme) => ({
     pointerEvents: 'none' as const,
-    color: theme.palette.grey[800],
+    color: getPalette(theme).text.primary,
     fontStyle: 'normal',
     fontWeight: 400,
     lineHeight: 1,

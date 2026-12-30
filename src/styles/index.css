@@ -133,7 +133,8 @@ code {
 }
 
 .tiptap blockquote {
-  border-left: 3px solid rgba(13, 13, 13, 0.1);
+  /* based on the text color, to stay visible in dark mode */
+  border-left: 3px solid color-mix(in srgb, currentColor 10%, transparent);
   padding-left: 1rem;
 }
 
@@ -214,7 +215,8 @@ code {
 }
 
 .tiptap table th {
-  background-color: #f1f3f5;
+  /* based on the text color, to stay readable in dark mode */
+  background-color: color-mix(in srgb, currentColor 6%, transparent);
   font-weight: bold;
   text-align: left;
 }
