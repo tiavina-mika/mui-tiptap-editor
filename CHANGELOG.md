@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.4.3](https://github.com/tiavina-mika/mui-tiptap-editor/compare/v5.4.2...v5.4.3) (2026-12-30)
+
+
+### Bug Fixes
+
+* show the mention list above the toolbar and highlight the active item ([#129](https://github.com/tiavina-mika/mui-tiptap-editor/issues/129)) ([01888be](https://github.com/tiavina-mika/mui-tiptap-editor/commit/01888bee5b781a6ef6b61d5af1a41cf5b945caed))
+
 ## [5.4.2](https://github.com/tiavina-mika/mui-tiptap-editor/compare/v5.4.1...v5.4.2) (2026-12-30)
 
 
