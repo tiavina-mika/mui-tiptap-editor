@@ -11,14 +11,23 @@ import type { ITextEditorOption } from '../../types';
 import type { Theme } from '@mui/material';
 import type { SuggestionProps } from '@tiptap/suggestion';
 
-import { getPalette } from '../../utils/app.utils';
+import { getBorderRadius, getPalette } from '../../utils/app.utils';
 
 const classes = {
   list: (theme: Theme) => ({
     width: '100%',
     maxWidth: 360,
+    minWidth: 160,
+    paddingTop: 4,
+    paddingBottom: 4,
+    boxSizing: 'border-box' as const,
     backgroundColor: getPalette(theme).background.paper,
+    border: `1px solid ${getPalette(theme).divider}`,
+    borderRadius: getBorderRadius(theme),
+    boxShadow: theme.shadows[4],
     position: 'relative' as const,
+    // the list is outside of the editor: above its sticky toolbar, and above a dialog containing it
+    zIndex: theme.zIndex.modal,
     overflow: 'auto',
     maxHeight: 300,
     '& ul': { padding: 0 },
@@ -88,7 +97,9 @@ const Mentions = forwardRef<any, Props>(({ items, command }, ref) => {
         items.map((item: ITextEditorOption, index: number) => (
           <ListItem key={index} disablePadding>
             <ListItemButton
+              dense
               className={`item ${index === selectedIndex ? 'is-selected' : ''}`}
+              selected={index === selectedIndex}
               onClick={() => selectItem(index)}
             >
               <ListItemText css={classes.item} primary={item.label} />
@@ -97,8 +108,8 @@ const Mentions = forwardRef<any, Props>(({ items, command }, ref) => {
         ))
       ) : (
         <ListItem disablePadding>
-          <ListItemButton>
-            <ListItemText primary="No results" />
+          <ListItemButton dense>
+            <ListItemText css={classes.item} primary="No results" />
           </ListItemButton>
         </ListItem>
       )}
