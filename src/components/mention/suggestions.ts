@@ -1,6 +1,8 @@
 'use client';
 
-import { computePosition, flip, shift } from '@floating-ui/dom';
+import {
+  computePosition, flip, offset, shift,
+} from '@floating-ui/dom';
 import { posToDOMRect } from '@tiptap/core';
 import { Editor, ReactRenderer } from '@tiptap/react';
 
@@ -24,7 +26,7 @@ const updatePosition = (editor: Editor, element: HTMLElement) => {
   computePosition(virtualElement, element, {
     placement: 'bottom-start',
     strategy: 'absolute',
-    middleware: [shift(), flip()],
+    middleware: [offset(4), shift(), flip()],
   }).then(({ x, y, strategy }) => {
     element.style.width = 'max-content';
     element.style.position = strategy;

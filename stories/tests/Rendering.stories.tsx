@@ -432,3 +432,49 @@ export const DoesNotTurnADocumentColorIntoCssRules: Story = {
     await expect(getComputedStyle(document.body).visibility).toBe('visible');
   },
 };
+
+const MENTIONS = ['Jane Austen', 'Jules Verne', 'James Joyce', 'Mary Shelley']
+  .map((label) => ({ label, value: label }));
+
+// the list is added to the body, outside of the editor
+const openMentionList = async (canvasElement: HTMLElement) => {
+  await typeInField(await findField(canvasElement), '@');
+
+  return Promise.all(
+    MENTIONS.map(({ label }) => within(document.body).findByRole('button', { name: label }))
+  );
+};
+
+export const ShowsTheMentionListAboveTheToolbar: Story = {
+  args: { mentions: MENTIONS },
+  play: async ({ canvasElement }: PlayContext) => {
+    const items = await openMentionList(canvasElement);
+
+    await waitFor(() => items.forEach((item) => {
+      const {
+        x, y, width, height,
+      } = item.getBoundingClientRect();
+
+      const visibleElement = document.elementFromPoint(x + (width / 2), y + (height / 2));
+
+      expect(item).toContainElement(visibleElement as HTMLElement);
+    }));
+
+    await expect(items[0].closest('ul')).toHaveStyle({ borderStyle: 'solid' });
+    await userEvent.keyboard('{Escape}');
+  },
+};
+
+export const HighlightsTheActiveMention: Story = {
+  args: { mentions: MENTIONS },
+  decorators: [withDarkTheme],
+  play: async ({ canvasElement }: PlayContext) => {
+    const [first, second] = await openMentionList(canvasElement);
+    const isHighlighted = (item: HTMLElement) => getComputedStyle(item).backgroundColor !== 'rgba(0, 0, 0, 0)';
+
+    await waitFor(() => expect([first, second].map(isHighlighted)).toEqual([true, false]));
+    await userEvent.keyboard('{ArrowDown}');
+    await waitFor(() => expect([first, second].map(isHighlighted)).toEqual([false, true]));
+    await userEvent.keyboard('{Escape}');
+  },
+};
