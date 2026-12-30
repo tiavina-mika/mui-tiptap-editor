@@ -64,8 +64,8 @@
     "prepare": "husky install",
     "sb": "storybook dev -p 6006 --open",
     "build-storybook": "storybook build",
-    "md-link:check": "markdown-link-check -v -p README.md -v -p CONTRIBUTING.md -v -p .github/**/*.md -c .markdown-link-check-config.json",
-    "spell:check": "cspell \"{README.md,CONTRIBUTING.md,.github/*.md}\"",
+    "md-link:check": "markdown-link-check -v -p README.md -v -p CONTRIBUTING.md -v -p docs/CUSTOMIZATION.md -v -p docs/PROPS.md -v -p docs/RECIPES.md -v -p .github/**/*.md -c .markdown-link-check-config.json",
+    "spell:check": "cspell \"{README.md,CONTRIBUTING.md,docs/{CUSTOMIZATION,PROPS,RECIPES}.md,.github/*.md}\"",
     "upgrade:demos": "cd demos && yarn upgrade && rimraf ./demos/node_modules && yarn && yarn dev",
     "dev:demos": "cd demos && yarn dev"
   },
